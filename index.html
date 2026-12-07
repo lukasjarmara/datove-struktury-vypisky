@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Výpisky: Datové struktury (Lineární, Stromy, Hashovací tabulky)</title>
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --surface-alt: #f1f4f9;
+      --border: #dfe4ec;
+      --text: #1c2434;
+      --muted: #5a667a;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --blue: #1d4ed8;
+      --blue-bg: #dbeafe;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --purple: #6d28d9;
+      --purple-bg: #ede9fe;
+      --radius: 12px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .brand span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 32px 32px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.18);
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 16px;
+      color: rgba(255,255,255,0.9);
+      max-width: 760px;
+    }
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hero-tag {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 76px;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.42rem;
+      letter-spacing: -0.02em;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--surface-alt);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2 .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 1.12rem;
+      color: #0f172a;
+    }
+
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 14px; padding-left: 22px; }
+    li { margin-bottom: 5px; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #0f172a;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: nowrap;
+    }
+    .b-green { background: var(--green-bg); color: var(--green); }
+    .b-blue { background: var(--blue-bg); color: var(--blue); }
+    .b-amber { background: var(--amber-bg); color: var(--amber); }
+    .b-red { background: var(--red-bg); color: var(--red); }
+    .b-purple { background: var(--purple-bg); color: var(--purple); }
+
+    /* Callouts */
+    .callout {
+      border-radius: 10px;
+      padding: 15px 18px;
+      margin: 16px 0;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+    }
+    .callout.warn {
+      border-left-color: #d97706;
+      background: #fffbeb;
+    }
+    .callout.danger {
+      border-left-color: #dc2626;
+      background: #fef2f2;
+    }
+    .callout.success {
+      border-left-color: #16a34a;
+      background: #f0fdf4;
+    }
+    .callout-title {
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* Grid cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin: 14px 0;
+    }
+    .card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .card h4 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      color: #0f172a;
+    }
+
+    /* Diagrams */
+    .diagram-box {
+      background: #fcfdff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 16px 0;
+      overflow-x: auto;
+    }
+    .diagram-box svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+    .diagram-caption {
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f9fbff; }
+
+    /* Interactive Quiz */
+    .quiz-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      background: #fff;
+    }
+    .quiz-q {
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .quiz-options {
+      display: grid;
+      gap: 8px;
+    }
+    .quiz-opt {
+      text-align: left;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      cursor: pointer;
+      font-size: 0.94rem;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .quiz-opt.correct {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: #14532d;
+      font-weight: 600;
+    }
+    .quiz-opt.wrong {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: #7f1d1d;
+    }
+    .quiz-feedback {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border-radius: 8px;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: var(--green-bg); color: #14532d; }
+    .quiz-feedback.err { background: var(--red-bg); color: #7f1d1d; }
+
+    .score-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: #1d4ed8; }
+
+    /* Open Questions */
+    details.open-q {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    details.open-q summary {
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details.open-q summary::-webkit-details-marker { display: none; }
+    details.open-q summary::after {
+      content: "Zobrazit odpověď ▾";
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    details.open-q[open] summary::after {
+      content: "Skrýt ▴";
+    }
+    .open-ans {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      color: #1e293b;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 32px;
+    }
+
+    @media (max-width: 640px) {
+      section { padding: 18px 16px; }
+      .hero { padding: 22px 18px; }
+    }
+    @media print {
+      .topbar, .btn { display: none !important; }
+      section { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">Výpisky <span>Datové struktury</span></a>
+      <nav class="nav-links">
+        <a href="#linearni">1. Lineární</a>
+        <a href="#zasobnik-fronta">2. Stack &amp; Queue</a>
+        <a href="#stromy">3. Stromy &amp; BST</a>
+        <a href="#vyvazovane">4. AVL &amp; RB</a>
+        <a href="#hash">5. Hash tabulky</a>
+        <a href="#srovnani">6. Tabulka složitostí</a>
+        <a href="#chytaky">7. Chytáky</a>
+        <a href="#ulohy">8. Výběr struktury</a>
+        <a href="#test">9. Test &amp; otázky</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Datové struktury – kompletní výpisky k testu</h1>
+      <p>
+        Přehledné zpracování okruhů <strong>Zásobník a fronta</strong>, <strong>Stromy &amp; BST</strong>,
+        <strong>AVL / Red-Black stromy</strong>, <strong>Hashovací tabulky</strong> a jejich
+        <strong>porovnání s lineárními datovými strukturami</strong> včetně nákresů, časových složitostí a interaktivního testu.
+      </p>
+      <div class="hero-tags">
+        <span class="hero-tag">Časové složitosti Big-O</span>
+        <span class="hero-tag">Pole vs. Spojový seznam</span>
+        <span class="hero-tag">LIFO / FIFO / Halda</span>
+        <span class="hero-tag">BST / AVL / Red-Black</span>
+        <span class="hero-tag">Hashování &amp; kolize</span>
+        <span class="hero-tag">C# kolekce (.NET)</span>
+      </div>
+    </div>
+
+    <!-- 1. LINEÁRNÍ -->
+    <section id="linearni">
+      <h2><span class="num">1</span> Lineární datové struktury (Pole, List, Spojový seznam)</h2>
+      <p>
+        Lineární struktury ukládají prvky sekvenčně za sebou – každý prvek má nejvýše jednoho předchůdce a jednoho následníka.
+        Rozhodující rozdíl je v tom, <strong>jak leží v paměti</strong>.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>Pole (<code>T[]</code>) a Dynamický seznam (<code>List&lt;T&gt;</code>)</h4>
+          <ul>
+            <li><strong>Paměť:</strong> souvislý blok paměti za sebou.</li>
+            <li><strong>Přístup podle indexu <code>a[i]</code>:</strong> <span class="badge b-green">O(1)</span> (přímý výpočet adresy).</li>
+            <li><strong>Vyhledávání:</strong> neseřazené <span class="badge b-amber">O(n)</span>, seřazené (binární) <span class="badge b-blue">O(log n)</span>.</li>
+            <li><strong>Vložení/mazání na začátku nebo uprostřed:</strong> <span class="badge b-amber">O(n)</span> (nutné posouvat prvky).</li>
+            <li><strong>Vložení na konec (<code>List.Add</code>):</strong> amortizovaně <span class="badge b-green">O(1)</span>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Lineární spojový seznam (<code>LinkedList&lt;T&gt;</code>)</h4>
+          <ul>
+            <li><strong>Paměť:</strong> uzly rozházené v paměti, propojené referencemi (<code>next</code>, u obousměrného i <code>prev</code>).</li>
+            <li><strong>Přístup na <code>i</code>-tý prvek:</strong> <span class="badge b-amber">O(n)</span> (musí se projít od začátku).</li>
+            <li><strong>Vyhledávání:</strong> vždy <span class="badge b-amber">O(n)</span> – <strong>i když je seřazený!</strong></li>
+            <li><strong>Vložení/mazání na začátku/konci/u známého uzlu:</strong> <span class="badge b-green">O(1)</span> (jen se přehodí reference).</li>
+            <li><strong>Nevýhoda:</strong> paměť navíc na reference, horší práce s cache CPU.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SVG 1: Array vs LinkedList & Binary Search -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 860 270" width="860" height="270" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <!-- Title Left -->
+          <text x="20" y="24" font-size="15" font-weight="700" fill="#0f172a">Seřazené pole / List&lt;T&gt; → Binární vyhledávání FUNGUJE O(log n)</text>
+          <!-- Array cells -->
+          <g transform="translate(20, 42)">
+            <rect x="0" y="0" width="68" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="34" y="27" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">10</text>
+            <text x="34" y="60" text-anchor="middle" font-size="11" fill="#64748b">[0]</text>
+
+            <rect x="68" y="0" width="68" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="102" y="27" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">18</text>
+            <text x="102" y="60" text-anchor="middle" font-size="11" fill="#64748b">[1]</text>
+
+            <rect x="136" y="0" width="68" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="170" y="27" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">25</text>
+            <text x="170" y="60" text-anchor="middle" font-size="11" fill="#64748b">[2]</text>
+
+            <rect x="204" y="0" width="68" height="44" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2.4"/>
+            <text x="238" y="27" text-anchor="middle" font-size="15" font-weight="800" fill="#14532d">42</text>
+            <text x="238" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">[3] střed</text>
+
+            <rect x="272" y="0" width="68" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="306" y="27" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">55</text>
+            <text x="306" y="60" text-anchor="middle" font-size="11" fill="#64748b">[4]</text>
+
+            <rect x="340" y="0" width="68" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="374" y="27" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">71</text>
+            <text x="374" y="60" text-anchor="middle" font-size="11" fill="#64748b">[5]</text>
+
+            <rect x="408" y="0" width="68" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="442" y="27" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">90</text>
+            <text x="442" y="60" text-anchor="middle" font-size="11" fill="#64748b">[6]</text>
+
+            <!-- Direct jump annotation -->
+            <path d="M 520 22 L 620 22" stroke="#15803d" stroke-width="2" stroke-dasharray="4 3"/>
+            <rect x="515" y="0" width="305" height="46" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+            <text x="530" y="19" font-size="12.5" font-weight="700" fill="#15803d">Skok na střed a[mid] v čase O(1)</text>
+            <text x="530" y="36" font-size="12" fill="#166534">Každý krok zahodí polovinu pole → O(log n)</text>
+          </g>
+
+          <!-- Divider -->
+          <line x1="20" y1="126" x2="840" y2="126" stroke="#e2e8f0" stroke-width="1.5"/>
+
+          <!-- Title Bottom -->
+          <text x="20" y="154" font-size="15" font-weight="700" fill="#991b1b">Lineární spojový seznam → Binární vyhledávání NEDÁVÁ SMYSL (stále O(n))</text>
+
+          <g transform="translate(20, 174)">
+            <!-- Node 1 -->
+            <rect x="0" y="0" width="66" height="42" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+            <text x="24" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#7f1d1d">10</text>
+            <line x1="46" y1="0" x2="46" y2="42" stroke="#dc2626"/>
+            <circle cx="56" cy="21" r="3.5" fill="#dc2626"/>
+            <path d="M 66 21 L 96 21" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+            <!-- Node 2 -->
+            <rect x="102" y="0" width="66" height="42" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+            <text x="126" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#7f1d1d">18</text>
+            <line x1="148" y1="0" x2="148" y2="42" stroke="#dc2626"/>
+            <circle cx="158" cy="21" r="3.5" fill="#dc2626"/>
+            <path d="M 168 21 L 198 21" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+            <!-- Node 3 -->
+            <rect x="204" y="0" width="66" height="42" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+            <text x="228" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#7f1d1d">25</text>
+            <line x1="250" y1="0" x2="250" y2="42" stroke="#dc2626"/>
+            <circle cx="260" cy="21" r="3.5" fill="#dc2626"/>
+            <path d="M 270 21 L 300 21" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+            <!-- Node 4 (middle) -->
+            <rect x="306" y="0" width="66" height="42" rx="7" fill="#fee2e2" stroke="#b91c1c" stroke-width="2.4"/>
+            <text x="330" y="26" text-anchor="middle" font-size="14" font-weight="800" fill="#7f1d1d">42</text>
+            <line x1="352" y1="0" x2="352" y2="42" stroke="#b91c1c"/>
+            <circle cx="362" cy="21" r="3.5" fill="#b91c1c"/>
+            <path d="M 372 21 L 402 21" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+            <!-- Node 5 -->
+            <rect x="408" y="0" width="66" height="42" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+            <text x="432" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#7f1d1d">55</text>
+            <line x1="454" y1="0" x2="454" y2="42" stroke="#dc2626"/>
+            <text x="464" y="25" text-anchor="middle" font-size="10" fill="#991b1b">∅</text>
+
+            <!-- Hopping curve -->
+            <path d="M 33 48 Q 80 72 135 48 Q 185 72 237 48 Q 288 72 339 48" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <text x="185" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">Pro nalezení středu musíš projít uzly po jednom → O(n)!</text>
+
+            <rect x="515" y="0" width="305" height="54" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+            <text x="530" y="20" font-size="12.5" font-weight="700" fill="#b91c1c">Nemá přímý přístup na index</text>
+            <text x="530" y="39" font-size="12" fill="#7f1d1d">Celková složitost zůstává O(n) – lepší je pole nebo BST.</text>
+          </g>
+
+          <defs>
+            <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+            </marker>
+          </defs>
+        </svg>
+        <div class="diagram-caption">Obr. 1: Klíčový rozdíl v paměti – proč binární vyhledávání vyžaduje přímý přístup O(1).</div>
+      </div>
+    </section>
+
+    <!-- 2. ZÁSOBNÍK A FRONTA -->
+    <section id="zasobnik-fronta">
+      <h2><span class="num">2</span> Zásobník (Stack), Fronta (Queue) a Prioritní fronta</h2>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 860 225" width="860" height="225" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <defs>
+            <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+            </marker>
+            <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+            </marker>
+          </defs>
+
+          <!-- STACK -->
+          <g transform="translate(30, 14)">
+            <text x="150" y="16" text-anchor="middle" font-size="15" font-weight="800" fill="#1e3a8a">Zásobník (Stack) — LIFO</text>
+            <text x="150" y="34" text-anchor="middle" font-size="12" fill="#64748b">Last In, First Out (jako komín talířů)</text>
+
+            <!-- Container U shape -->
+            <path d="M 85 75 L 85 190 L 215 190 L 215 75" fill="none" stroke="#334155" stroke-width="3"/>
+            <rect x="95" y="152" width="110" height="30" rx="5" fill="#e2e8f0" stroke="#64748b"/>
+            <text x="150" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">1. vložený (dno)</text>
+            <rect x="95" y="116" width="110" height="30" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+            <text x="150" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">2. vložený</text>
+            <rect x="95" y="80" width="110" height="30" rx="5" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="150" y="100" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">3. (vrchol)</text>
+
+            <!-- Push arrow -->
+            <path d="M 45 50 Q 95 45 125 74" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+            <text x="18" y="65" font-size="12.5" font-weight="700" fill="#2563eb">Push O(1)</text>
+
+            <!-- Pop arrow -->
+            <path d="M 175 74 Q 205 45 255 50" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arr-green)"/>
+            <text x="232" y="65" font-size="12.5" font-weight="700" fill="#15803d">Pop O(1)</text>
+          </g>
+
+          <!-- Vertical divider -->
+          <line x1="395" y1="20" x2="395" y2="205" stroke="#e2e8f0" stroke-width="1.5"/>
+
+          <!-- QUEUE -->
+          <g transform="translate(420, 14)">
+            <text x="205" y="16" text-anchor="middle" font-size="15" font-weight="800" fill="#1e3a8a">Fronta (Queue) — FIFO</text>
+            <text x="205" y="34" text-anchor="middle" font-size="12" fill="#64748b">First In, First Out (jako fronta v obchodě)</text>
+
+            <!-- Pipe -->
+            <line x1="85" y1="88" x2="325" y2="88" stroke="#334155" stroke-width="3"/>
+            <line x1="85" y1="152" x2="325" y2="152" stroke="#334155" stroke-width="3"/>
+
+            <rect x="95" y="98" width="66" height="44" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+            <text x="128" y="125" text-anchor="middle" font-size="13" font-weight="800" fill="#14532d">1. prvek</text>
+
+            <rect x="172" y="98" width="66" height="44" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+            <text x="205" y="125" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">2. prvek</text>
+
+            <rect x="249" y="98" width="66" height="44" rx="6" fill="#e2e8f0" stroke="#64748b"/>
+            <text x="282" y="125" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">3. prvek</text>
+
+            <!-- Dequeue -->
+            <path d="M 85 120 L 22 120" stroke="#15803d" stroke-width="2.4" marker-end="url(#arr-green)"/>
+            <text x="48" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Dequeue</text>
+            <text x="48" y="142" text-anchor="middle" font-size="11.5" fill="#15803d">O(1) odchod</text>
+
+            <!-- Enqueue -->
+            <path d="M 395 120 L 332 120" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+            <text x="368" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">Enqueue</text>
+            <text x="368" y="142" text-anchor="middle" font-size="11.5" fill="#2563eb">O(1) příchod</text>
+
+            <text x="205" y="185" text-anchor="middle" font-size="12" fill="#475569">Implementace: kruhové pole nebo spojový seznam (ukazatel na začátek i konec)</text>
+          </g>
+        </svg>
+        <div class="diagram-caption">Obr. 2: Porovnání principu LIFO (zásobník) a FIFO (fronta).</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>Typické použití Zásobníku (<code>Stack&lt;T&gt;</code>)</h4>
+          <ul>
+            <li><strong>Prohledávání do hloubky (DFS)</strong> – grafy a stromy.</li>
+            <li><strong>Vyhodnocení postfixového výrazu</strong> (např. <code>5 1 2 + 4 * + 3 +</code> = 20).</li>
+            <li><strong>Kontrola správného uzávorkování</strong> <code>()</code>, <code>[]</code>, <code>{}</code>.</li>
+            <li><strong>Nahrazení rekurze</strong> (call stack procesoru).</li>
+            <li>Historie <em>Zpět (Undo)</em>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Typické použití Fronty (<code>Queue&lt;T&gt;</code>)</h4>
+          <ul>
+            <li><strong>Prohledávání do šířky (BFS)</strong> – např. <strong>nejkratší cesta koněm na šachovnici</strong>.</li>
+            <li><strong>Tisková fronta</strong>, plánování procesů, buffery.</li>
+            <li><strong>Přihrádkové třídění</strong> (Bucket / Radix sort).</li>
+            <li><strong>Prioritní fronta (<code>PriorityQueue</code>):</strong> interně <strong>halda (Heap)</strong> – odebírá vždy prvek s nejvyšší/nejnižší prioritou v <span class="badge b-blue">O(log n)</span>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. STROMY A BST -->
+    <section id="stromy">
+      <h2><span class="num">3</span> Teorie grafů, Stromy a Binární vyhledávací strom (BST)</h2>
+
+      <ul>
+        <li><strong>Graf:</strong> množina uzlů (vrcholů) a hran. Může být orientovaný/neorientovaný a ohodnocený/neohodnocený. V C# např. <code>Dictionary&lt;int, List&lt;int&gt;&gt;</code>.</li>
+        <li><strong>Strom:</strong> speciální případ <strong>souvislého grafu bez cyklů</strong> (pro $n$ uzlů má přesně $n - 1$ hran).</li>
+        <li><strong>Zakořeněný strom:</strong> má <strong>kořen</strong> (bez předchůdce), <strong>listy</strong> (bez potomků); každý uzel kromě kořene má právě jednoho předchůdce.</li>
+        <li><strong>Binární strom:</strong> každý uzel má nejvýše 2 potomky (levý, pravý). Výška stromu o $n$ uzlech je v rozmezí <strong>log₂(n) až n</strong>. Použití: aritmetický výraz, dekódování Morseovky, strom hry.</li>
+        <li><strong>Další stromy ze cvičení:</strong> <em>Obecný strom</em> (struktura složek – libovolný počet potomků), <em>Prefixový strom (Trie)</em> – každý uzel je jedno písmeno, cesta od kořene tvoří slovo (našeptávač).</li>
+      </ul>
+
+      <h3>Binární vyhledávací strom (BST)</h3>
+      <p>
+        Binární strom s pravidlem uspořádání podle klíče (bez duplicit):
+        <strong>levý podstrom</strong> obsahuje pouze klíče <strong>menší</strong> než klíč uzlu,
+        <strong>pravý podstrom</strong> obsahuje pouze klíče <strong>větší</strong> než klíč uzlu.
+      </p>
+
+      <!-- SVG 2: Balanced BST vs Degenerated BST -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 860 250" width="860" height="250" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <!-- Left: Balanced BST (values from Program.cs: 30, 16, 14, 86, 18) -->
+          <g transform="translate(20, 12)">
+            <text x="195" y="16" text-anchor="middle" font-size="14.5" font-weight="800" fill="#15803d">Vyvážený BST — výška ~ log₂(n) → O(log n)</text>
+            <text x="195" y="34" text-anchor="middle" font-size="12" fill="#64748b">Vložení: 30, 16, 86, 14, 18 (příklad z Program.cs)</text>
+
+            <!-- Edges -->
+            <line x1="195" y1="68" x2="120" y2="128" stroke="#64748b" stroke-width="2"/>
+            <line x1="195" y1="68" x2="270" y2="128" stroke="#64748b" stroke-width="2"/>
+            <line x1="120" y1="128" x2="72" y2="188" stroke="#64748b" stroke-width="2"/>
+            <line x1="120" y1="128" x2="168" y2="188" stroke="#64748b" stroke-width="2"/>
+
+            <!-- Nodes -->
+            <circle cx="195" cy="68" r="22" fill="#dcfce7" stroke="#15803d" stroke-width="2.2"/>
+            <text x="195" y="73" text-anchor="middle" font-size="14" font-weight="800" fill="#14532d">30</text>
+            <text x="235" y="65" font-size="11" fill="#15803d" font-weight="700">kořen</text>
+
+            <circle cx="120" cy="128" r="21" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+            <text x="120" y="133" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">16</text>
+
+            <circle cx="270" cy="128" r="21" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+            <text x="270" y="133" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">86</text>
+            <text x="310" y="132" font-size="11" fill="#64748b">max (list)</text>
+
+            <circle cx="72" cy="188" r="20" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+            <text x="72" y="193" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">14</text>
+            <text x="72" y="224" text-anchor="middle" font-size="11" fill="#64748b">min (list)</text>
+
+            <circle cx="168" cy="188" r="20" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+            <text x="168" y="193" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">18</text>
+            <text x="168" y="224" text-anchor="middle" font-size="11" fill="#64748b">list</text>
+          </g>
+
+          <line x1="430" y1="18" x2="430" y2="232" stroke="#e2e8f0" stroke-width="1.5"/>
+
+          <!-- Right: Degenerated BST -->
+          <g transform="translate(450, 12)">
+            <text x="195" y="16" text-anchor="middle" font-size="14.5" font-weight="800" fill="#b91c1c">Degenerovaný BST — výška = n → O(n)</text>
+            <text x="195" y="34" text-anchor="middle" font-size="12" fill="#64748b">Vložení seřazených dat: 10, 20, 30, 40</text>
+
+            <line x1="100" y1="68" x2="160" y2="112" stroke="#dc2626" stroke-width="2"/>
+            <line x1="160" y1="112" x2="220" y2="156" stroke="#dc2626" stroke-width="2"/>
+            <line x1="220" y1="156" x2="280" y2="200" stroke="#dc2626" stroke-width="2"/>
+
+            <circle cx="100" cy="68" r="19" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+            <text x="100" y="73" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7f1d1d">10</text>
+
+            <circle cx="160" cy="112" r="19" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+            <text x="160" y="117" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7f1d1d">20</text>
+
+            <circle cx="220" cy="156" r="19" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+            <text x="220" y="161" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7f1d1d">30</text>
+
+            <circle cx="280" cy="200" r="19" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+            <text x="280" y="205" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7f1d1d">40</text>
+
+            <rect x="20" y="148" width="150" height="58" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+            <text x="95" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">Chová se jako</text>
+            <text x="95" y="188" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">spojový seznam!</text>
+          </g>
+        </svg>
+        <div class="diagram-caption">Obr. 3: Jak pořadí vkládání rozhoduje o tom, zda má BST složitost O(log n) nebo degeneruje na O(n).</div>
+      </div>
+
+      <h3>Průchody stromem (vždy <span class="badge b-amber">O(n)</span>)</h3>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Do hloubky (DFS – rekurze / <code>Stack</code>)</h4>
+          <ul>
+            <li><strong>Inorder (L → K → P):</strong> v BST vypíše klíče <strong>vzestupně seřazené</strong>! Pro strom výše: <code>14, 16, 18, 30, 86</code>.</li>
+            <li><strong>Preorder (K → L → P):</strong> vhodný pro uložení/kopii stromu. Výpis: <code>30, 16, 14, 18, 86</code>.</li>
+            <li><strong>Postorder (L → P → K):</strong> vhodný pro mazání stromu / postfix. Výpis: <code>14, 18, 16, 86, 30</code>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Do šířky (BFS – <code>Queue</code>)</h4>
+          <ul>
+            <li>Vypisuje strom <strong>po patrech (úrovních)</strong> od kořene dolů.</li>
+            <li>Pro strom výše: <code>30, 16, 86, 14, 18</code>.</li>
+            <li>Používá frontu (<code>Enqueue</code> kořen, pak postupně vkládat levého a pravého potomka).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>3 případy mazání uzlu v BST (<code>Zrus</code>)</h3>
+      <div class="diagram-box">
+        <svg viewBox="0 0 860 185" width="860" height="185" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <!-- Case 1 -->
+          <g transform="translate(15, 10)">
+            <rect x="0" y="0" width="255" height="165" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="127" y="24" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">1) List (0 potomků)</text>
+            <line x1="127" y1="62" x2="88" y2="108" stroke="#64748b" stroke-width="2"/>
+            <circle cx="127" cy="62" r="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+            <text x="127" y="67" text-anchor="middle" font-size="13" font-weight="700">16</text>
+            <circle cx="88" cy="108" r="18" fill="#fee2e2" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2"/>
+            <text x="88" y="113" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">14</text>
+            <text x="127" y="148" text-anchor="middle" font-size="12" fill="#475569">Prostě se odpojí od rodiče.</text>
+          </g>
+
+          <!-- Case 2 -->
+          <g transform="translate(295, 10)">
+            <rect x="0" y="0" width="265" height="165" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="132" y="24" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">2) Jeden potomek</text>
+            <line x1="95" y1="54" x2="132" y2="88" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="3 2"/>
+            <line x1="132" y1="88" x2="170" y2="122" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="3 2"/>
+            <path d="M 109 62 Q 165 65 170 104" fill="none" stroke="#15803d" stroke-width="2.2"/>
+            <circle cx="95" cy="54" r="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+            <text x="95" y="59" text-anchor="middle" font-size="12" font-weight="700">30</text>
+            <circle cx="132" cy="88" r="16" fill="#fee2e2" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2"/>
+            <text x="132" y="93" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">86</text>
+            <circle cx="170" cy="122" r="16" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+            <text x="170" y="127" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">92</text>
+            <text x="132" y="152" text-anchor="middle" font-size="12" fill="#475569">Rodič se napojí přímo na potomka.</text>
+          </g>
+
+          <!-- Case 3 -->
+          <g transform="translate(585, 10)">
+            <rect x="0" y="0" width="260" height="165" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="130" y="24" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">3) Dva potomci</text>
+            <line x1="130" y1="56" x2="80" y2="94" stroke="#64748b" stroke-width="1.8"/>
+            <line x1="130" y1="56" x2="180" y2="94" stroke="#64748b" stroke-width="1.8"/>
+            <line x1="180" y1="94" x2="152" y2="124" stroke="#64748b" stroke-width="1.8"/>
+            <path d="M 145 112 Q 115 95 124 72" fill="none" stroke="#15803d" stroke-width="2.2"/>
+            <circle cx="130" cy="56" r="16" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+            <text x="130" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">30</text>
+            <circle cx="80" cy="94" r="15" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="80" y="99" text-anchor="middle" font-size="12" font-weight="700">16</text>
+            <circle cx="180" cy="94" r="15" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="180" y="99" text-anchor="middle" font-size="12" font-weight="700">86</text>
+            <circle cx="152" cy="124" r="15" fill="#dcfce7" stroke="#15803d" stroke-width="2.2"/>
+            <text x="152" y="129" text-anchor="middle" font-size="11.5" font-weight="800" fill="#14532d">40</text>
+            <text x="130" y="152" text-anchor="middle" font-size="11.5" fill="#475569">Nahradit min v pravém (40) / max v levém.</text>
+          </g>
+        </svg>
+        <div class="diagram-caption">Obr. 4: Tři případy mazání uzlu v BST (3. případ zachovává uspořádání BST).</div>
+      </div>
+    </section>
+
+    <!-- 4. AVL & RED-BLACK -->
+    <section id="vyvazovane">
+      <h2><span class="num">4</span> Samovyvažující stromy: AVL a Red-Black</h2>
+      <p>
+        Zabraňují degeneraci BST na spojový seznam – průběžně provádějí <strong>rotace</strong>, aby výška zůstala vždy <strong>O(log n)</strong>.
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 860 195" width="860" height="195" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <!-- AVL -->
+          <g transform="translate(20, 10)">
+            <text x="185" y="16" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1e3a8a">AVL strom — přísné vyvážení</text>
+            <text x="185" y="34" text-anchor="middle" font-size="12" fill="#475569">Pro každý uzel: |výška(L) − výška(P)| ≤ 1</text>
+
+            <line x1="185" y1="68" x2="115" y2="118" stroke="#64748b" stroke-width="2"/>
+            <line x1="185" y1="68" x2="255" y2="118" stroke="#64748b" stroke-width="2"/>
+            <line x1="115" y1="118" x2="80" y2="162" stroke="#64748b" stroke-width="2"/>
+
+            <circle cx="185" cy="68" r="20" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="185" y="73" text-anchor="middle" font-size="13" font-weight="700">20</text>
+            <text x="234" y="65" font-size="11" font-weight="700" fill="#15803d">|2−1|=1 ✓</text>
+
+            <circle cx="115" cy="118" r="18" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="115" y="123" text-anchor="middle" font-size="13" font-weight="700">10</text>
+            <circle cx="255" cy="118" r="18" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="255" y="123" text-anchor="middle" font-size="13" font-weight="700">30</text>
+            <circle cx="80" cy="162" r="16" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="80" y="167" text-anchor="middle" font-size="12" font-weight="700">5</text>
+          </g>
+
+          <line x1="425" y1="16" x2="425" y2="180" stroke="#e2e8f0" stroke-width="1.5"/>
+
+          <!-- Red-Black -->
+          <g transform="translate(450, 10)">
+            <text x="195" y="16" text-anchor="middle" font-size="14.5" font-weight="800" fill="#991b1b">Red-Black strom — mírnější vyvážení</text>
+            <text x="195" y="34" text-anchor="middle" font-size="12" fill="#475569">Nejsou 2 červené za sebou · stejný počet černých na každé cestě</text>
+
+            <line x1="195" y1="68" x2="125" y2="118" stroke="#64748b" stroke-width="2"/>
+            <line x1="195" y1="68" x2="265" y2="118" stroke="#64748b" stroke-width="2"/>
+            <line x1="265" y1="118" x2="230" y2="162" stroke="#64748b" stroke-width="2"/>
+            <line x1="265" y1="118" x2="300" y2="162" stroke="#64748b" stroke-width="2"/>
+
+            <circle cx="195" cy="68" r="20" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+            <text x="195" y="73" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">20</text>
+
+            <circle cx="125" cy="118" r="18" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+            <text x="125" y="123" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">10</text>
+
+            <circle cx="265" cy="118" r="18" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+            <text x="265" y="123" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">30</text>
+
+            <circle cx="230" cy="162" r="16" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+            <text x="230" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">25</text>
+
+            <circle cx="300" cy="162" r="16" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+            <text x="300" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">40</text>
+          </g>
+        </svg>
+        <div class="diagram-caption">Obr. 5: AVL (přísný rozdíl výšek max 1) vs. Red-Black (pravidlo barev → nejdelší cesta je max 2× delší než nejkratší).</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Vlastnost</th>
+              <th>AVL strom</th>
+              <th>Red-Black strom</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Vyvážení</strong></td><td>Přísné (<code>|hL − hP| ≤ 1</code>)</td><td>Mírnější (nejdelší cesta ≤ 2× nejkratší)</td></tr>
+            <tr><td><strong>Vyhledávání</strong></td><td>Rychlejší (menší výška)</td><td>Mírně pomalejší</td></tr>
+            <tr><td><strong>Vkládání &amp; Mazání</strong></td><td>Více rotací, složitější mazání</td><td>Méně rotací, jednodušší mazání</td></tr>
+            <tr><td><strong>Složitost operací</strong></td><td><span class="badge b-blue">O(log n)</span> garantovaně</td><td><span class="badge b-blue">O(log n)</span> garantovaně</td></tr>
+            <tr><td><strong>Použití v praxi</strong></td><td>Databáze, indexy (převažuje čtení)</td><td>Standardní knihovny – v C# <code>SortedSet&lt;T&gt;</code>, <code>SortedDictionary&lt;K,V&gt;</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. HASHOVACÍ TABULKY -->
+    <section id="hash">
+      <h2><span class="num">5</span> Rozptýlené (Hashovací) tabulky</h2>
+      <p>
+        Ukládají dvojice <strong>klíč–hodnota</strong> v poli omezené velikosti. <strong>Hashovací funkce</strong> převede klíč přímo na index pole (např. <code>25 % 10 = 5</code>).
+        Průměrná složitost vložení, vyhledání i smazání je <span class="badge b-green">O(1)</span> (v nejhorším případě při kolizích <span class="badge b-red">O(n)</span>).
+      </p>
+      <ul>
+        <li><strong>Vlastnost hashovací funkce:</strong> pro <em>stejné</em> klíče musí vždy vrátit stejný index; pro <em>různé</em> klíče může vrátit stejný index → nastává <strong>kolize</strong>.</li>
+        <li><strong>C# implementace:</strong>
+          <ul>
+            <li><code>Dictionary&lt;TKey, TValue&gt;</code> a <code>HashSet&lt;T&gt;</code> – moderní <strong>generické</strong> kolekce (<code>System.Collections.Generic</code>).</li>
+            <li><code>Hashtable</code> – starší <strong>negenerická</strong> kolekce (<code>System.Collections</code>), implementuje <code>IDictionary</code>, ukládá <code>DictionaryEntry</code>. <strong>Klíče musí být unikátní a nesmí být <code>null</code>; hodnoty mohou být <code>null</code> i duplicitní.</strong></li>
+          </ul>
+        </li>
+      </ul>
+
+      <!-- SVG 4: Hash Table & 3 collision methods -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 860 235" width="860" height="235" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+          <defs>
+            <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+            </marker>
+          </defs>
+
+          <!-- 1. Chaining -->
+          <g transform="translate(15, 10)">
+            <rect x="0" y="0" width="265" height="215" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="132" y="24" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">1) Zřetězení (spojový seznam)</text>
+            <text x="132" y="42" text-anchor="middle" font-size="11.5" fill="#64748b">hash(k) = k % 10 → 25 i 35 na [5]</text>
+
+            <rect x="20" y="60" width="44" height="32" fill="#fff" stroke="#64748b"/>
+            <text x="42" y="81" text-anchor="middle" font-size="12" fill="#64748b">[4]</text>
+            <rect x="20" y="92" width="44" height="32" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="42" y="113" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">[5]</text>
+            <rect x="20" y="124" width="44" height="32" fill="#fff" stroke="#64748b"/>
+            <text x="42" y="145" text-anchor="middle" font-size="12" fill="#64748b">[6]</text>
+
+            <line x1="64" y1="108" x2="96" y2="108" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+            <rect x="102" y="93" width="46" height="30" rx="5" fill="#dcfce7" stroke="#15803d"/>
+            <text x="125" y="113" text-anchor="middle" font-size="13" font-weight="700">25</text>
+
+            <line x1="148" y1="108" x2="178" y2="108" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+            <rect x="184" y="93" width="46" height="30" rx="5" fill="#fef3c7" stroke="#d97706"/>
+            <text x="207" y="113" text-anchor="middle" font-size="13" font-weight="700">35</text>
+
+            <text x="132" y="188" text-anchor="middle" font-size="11.5" fill="#334155">Kolize se řadí do spojového</text>
+            <text x="132" y="203" text-anchor="middle" font-size="11.5" fill="#334155">seznamu na stejném indexu.</text>
+          </g>
+
+          <!-- 2. Linear Probing -->
+          <g transform="translate(297, 10)">
+            <rect x="0" y="0" width="265" height="215" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="132" y="24" text-anchor="middle" font-size="13.5" font-weight="800" fill="#b45309">2) Lineární zkoušení</text>
+            <text x="132" y="42" text-anchor="middle" font-size="11.5" fill="#64748b">Najít první další volné místo (+1)</text>
+
+            <rect x="30" y="60" width="90" height="30" fill="#dcfce7" stroke="#15803d"/>
+            <text x="75" y="80" text-anchor="middle" font-size="12.5" font-weight="700">[5] = 25</text>
+
+            <rect x="30" y="90" width="90" height="30" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="75" y="110" text-anchor="middle" font-size="12.5" font-weight="700">[6] = 35</text>
+
+            <rect x="30" y="120" width="90" height="30" fill="#fee2e2" stroke="#dc2626"/>
+            <text x="75" y="140" text-anchor="middle" font-size="12.5" font-weight="700">[7] = 45</text>
+
+            <path d="M 126 75 Q 152 90 128 104" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arr-dark)"/>
+            <path d="M 126 105 Q 152 120 128 134" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-dark)"/>
+            <text x="196" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">SHLUKOVÁNÍ</text>
+            <text x="196" y="118" text-anchor="middle" font-size="11" fill="#7f1d1d">(clustering)</text>
+
+            <text x="132" y="188" text-anchor="middle" font-size="11.5" fill="#334155">Zpomaluje při zaplnění &gt; 75 %</text>
+            <text x="132" y="203" text-anchor="middle" font-size="11.5" fill="#334155">kvůli shlukování obsazených míst.</text>
+          </g>
+
+          <!-- 3. Double Hashing -->
+          <g transform="translate(580, 10)">
+            <rect x="0" y="0" width="265" height="215" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="132" y="24" text-anchor="middle" font-size="13.5" font-weight="800" fill="#15803d">3) Double hashing</text>
+            <text x="132" y="42" text-anchor="middle" font-size="11.5" fill="#64748b">2. hashovací funkce určí krok posunu</text>
+
+            <rect x="30" y="60" width="90" height="26" fill="#dcfce7" stroke="#15803d"/>
+            <text x="75" y="78" text-anchor="middle" font-size="12" font-weight="700">[5] = 25</text>
+
+            <rect x="30" y="86" width="90" height="26" fill="#fff" stroke="#cbd5e1"/>
+            <text x="75" y="104" text-anchor="middle" font-size="11.5" fill="#94a3b8">[6] volné</text>
+
+            <rect x="30" y="112" width="90" height="26" fill="#fff" stroke="#cbd5e1"/>
+            <text x="75" y="130" text-anchor="middle" font-size="11.5" fill="#94a3b8">[7] volné</text>
+
+            <rect x="30" y="138" width="90" height="26" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="75" y="156" text-anchor="middle" font-size="12" font-weight="700">[8] = 35</text>
+
+            <path d="M 126 73 Q 178 112 128 150" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+            <text x="200" y="115" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">+ h₂(k) = +3</text>
+
+            <text x="132" y="188" text-anchor="middle" font-size="11.5" fill="#334155">Eliminuje shlukování díky</text>
+            <text x="132" y="203" text-anchor="middle" font-size="11.5" fill="#334155">různým skokům pro různé klíče.</text>
+          </g>
+        </svg>
+        <div class="diagram-caption">Obr. 6: Tři hlavní způsoby řešení kolizí v hashovací tabulce.</div>
+      </div>
+    </section>
+
+    <!-- 6. VELKÁ TABULKA SLOŽITOSTÍ -->
+    <section id="srovnani">
+      <h2><span class="num">6</span> Velká srovnávací tabulka časových složitostí</h2>
+      <p>Přehled všech lineárních i nelineárních struktur z látky na jednom místě:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Struktura</th>
+              <th>C# třída</th>
+              <th>Interně</th>
+              <th>Přístup</th>
+              <th>Vyhledání</th>
+              <th>Vložení</th>
+              <th>Mazání</th>
+              <th>Seřazené?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Statické pole</strong></td>
+              <td><code>T[]</code></td>
+              <td>Souvislé pole</td>
+              <td>Index <span class="badge b-green">O(1)</span></td>
+              <td><span class="badge b-amber">O(n)</span><br/><small>seřaz.: <span class="badge b-blue">O(log n)</span></small></td>
+              <td>— (pevná vel.)</td>
+              <td>—</td>
+              <td>Ne (ručně)</td>
+            </tr>
+            <tr>
+              <td><strong>Dynamický seznam</strong></td>
+              <td><code>List&lt;T&gt;</code></td>
+              <td>Souvislé pole</td>
+              <td>Index <span class="badge b-green">O(1)</span></td>
+              <td><span class="badge b-amber">O(n)</span><br/><small>seřaz.: <span class="badge b-blue">O(log n)</span></small></td>
+              <td>Konec <span class="badge b-green">O(1)*</span><br/>Jinam <span class="badge b-amber">O(n)</span></td>
+              <td>Konec <span class="badge b-green">O(1)</span><br/>Jinam <span class="badge b-amber">O(n)</span></td>
+              <td>Ne</td>
+            </tr>
+            <tr>
+              <td><strong>Spojový seznam</strong></td>
+              <td><code>LinkedList&lt;T&gt;</code></td>
+              <td>Uzly + reference</td>
+              <td>Index <span class="badge b-amber">O(n)</span></td>
+              <td><span class="badge b-amber">O(n)</span> vždy</td>
+              <td>Zač./uzel <span class="badge b-green">O(1)</span></td>
+              <td>Zač./uzel <span class="badge b-green">O(1)</span></td>
+              <td>Ne</td>
+            </tr>
+            <tr>
+              <td><strong>Zásobník</strong></td>
+              <td><code>Stack&lt;T&gt;</code></td>
+              <td>Pole / spoj. sezn.</td>
+              <td>Vrchol <span class="badge b-green">O(1)</span></td>
+              <td><span class="badge b-amber">O(n)</span></td>
+              <td>Push <span class="badge b-green">O(1)</span></td>
+              <td>Pop <span class="badge b-green">O(1)</span></td>
+              <td>LIFO</td>
+            </tr>
+            <tr>
+              <td><strong>Fronta</strong></td>
+              <td><code>Queue&lt;T&gt;</code></td>
+              <td>Kruhové pole</td>
+              <td>Začátek <span class="badge b-green">O(1)</span></td>
+              <td><span class="badge b-amber">O(n)</span></td>
+              <td>Enqueue <span class="badge b-green">O(1)</span></td>
+              <td>Dequeue <span class="badge b-green">O(1)</span></td>
+              <td>FIFO</td>
+            </tr>
+            <tr>
+              <td><strong>Prioritní fronta</strong></td>
+              <td><code>PriorityQueue</code></td>
+              <td>Halda (Heap)</td>
+              <td>Min/Max <span class="badge b-green">O(1)</span></td>
+              <td><span class="badge b-amber">O(n)</span></td>
+              <td><span class="badge b-blue">O(log n)</span></td>
+              <td>Min/Max <span class="badge b-blue">O(log n)</span></td>
+              <td>Podle priority</td>
+            </tr>
+            <tr>
+              <td><strong>BST (nevyvážený)</strong></td>
+              <td>vlastní třída</td>
+              <td>Binární strom</td>
+              <td>Klíč <span class="badge b-blue">O(log n)</span> / <span class="badge b-red">O(n)</span></td>
+              <td><span class="badge b-blue">O(log n)</span> / <span class="badge b-red">O(n)</span></td>
+              <td><span class="badge b-blue">O(log n)</span> / <span class="badge b-red">O(n)</span></td>
+              <td><span class="badge b-blue">O(log n)</span> / <span class="badge b-red">O(n)</span></td>
+              <td><strong>Ano</strong> (inorder)</td>
+            </tr>
+            <tr>
+              <td><strong>Vyvážený BST</strong></td>
+              <td><code>SortedSet&lt;T&gt;</code><br/><code>SortedDictionary</code></td>
+              <td>Red-Black strom</td>
+              <td>Klíč <span class="badge b-blue">O(log n)</span></td>
+              <td><span class="badge b-blue">O(log n)</span></td>
+              <td><span class="badge b-blue">O(log n)</span></td>
+              <td><span class="badge b-blue">O(log n)</span></td>
+              <td><strong>Ano</strong> (vždy)</td>
+            </tr>
+            <tr>
+              <td><strong>Hashovací tabulka</strong></td>
+              <td><code>Dictionary&lt;K,V&gt;</code><br/><code>Hashtable</code>, <code>HashSet</code></td>
+              <td>Pole + hash fce</td>
+              <td>Klíč <span class="badge b-green">O(1)</span> prům.</td>
+              <td><span class="badge b-green">O(1)</span> prům.<br/><small>nejh. <span class="badge b-red">O(n)</span></small></td>
+              <td><span class="badge b-green">O(1)</span> prům.</td>
+              <td><span class="badge b-green">O(1)</span> prům.</td>
+              <td><strong>Ne!</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. CHYTÁKY -->
+    <section id="chytaky">
+      <h2><span class="num">7</span> Nejčastější chytáky a porovnání do otevřených otázek</h2>
+
+      <div class="callout danger">
+        <span class="callout-title">Chyták 1: Můžu použít binární vyhledávání na lineární spojový seznam?</span>
+        <strong>NE (nedává smysl a nemá O(log n)).</strong> Binární vyhledávání potřebuje dvě věci: (1) seřazená data a (2) <strong>přímý přístup ke střednímu prvku v čase O(1)</strong>. Spojový seznam přímý přístup nemá – pro dojití doprostřed musí projít prvky postupně v O(n), takže celková složitost degraduje na <strong>O(n)</strong>. Použij seřazené pole / <code>List&lt;T&gt;</code> nebo vyvážený BST.
+      </div>
+
+      <div class="callout warn">
+        <span class="callout-title">Chyták 2: Seřazené pole vs. Vyvážený BST vs. Hashovací tabulka</span>
+        <ul>
+          <li><strong>Chci nejrychlejší hledání/vkládání a nezáleží mi na pořadí:</strong> <code>Dictionary</code> / <code>HashSet</code> (průměrně <strong>O(1)</strong>).</li>
+          <li><strong>Chci seřazený výpis, min/max, intervalové dotazy A data se mění:</strong> <code>SortedDictionary</code> / <code>SortedSet</code> (Red-Black strom, vše <strong>O(log n)</strong>).</li>
+          <li><strong>Data se načtou jednou, seřadí a pak jen hledám:</strong> Seřazené pole + binární vyhledávání (<strong>O(log n)</strong>, ale vkládání by bylo <strong>O(n)</strong> kvůli posouvání prvků!).</li>
+        </ul>
+      </div>
+
+      <div class="callout">
+        <span class="callout-title">Chyták 3: Proč hashovací tabulka neumí rychle najít minimum/maximum?</span>
+        Hashovací funkce rozptýlí prvky po poli bez ohledu na jejich velikost. Najít min/max znamená projít celou tabulku → <strong>O(n)</strong>. Ve vyváženém BST stačí jít stále doleva/doprava → <strong>O(log n)</strong>, v haldě (<code>PriorityQueue</code>) je min/max přímo v kořeni → <strong>O(1)</strong>.
+      </div>
+
+      <div class="callout success">
+        <span class="callout-title">Chyták 4: Kdy je spojový seznam (LinkedList) lepší než pole (List)?</span>
+        Když velmi často <strong>vkládáš nebo mažeš na začátku</strong> nebo <strong>uprostřed na známém uzlu</strong> (O(1) vs. O(n) u pole) a nepotřebuješ přistupovat podle indexu ani binárně vyhledávat.
+      </div>
+    </section>
+
+    <!-- 8. VÝBĚR VHODNÉ STRUKTURY -->
+    <section id="ulohy">
+      <h2><span class="num">8</span> Výběr vhodné datové struktury (vyřešené příklady ze zadání)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Zadání úlohy</th>
+              <th>Doporučená C# struktura</th>
+              <th>Zdůvodnění</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Spočítej frekvenci slov v textu</td><td><code>Dictionary&lt;string, int&gt;</code></td><td>Klíč = slovo, hodnota = počet. Nejrychlejší aktualizace O(1).</td></tr>
+            <tr><td>Spočítej frekvenci znaků abecedně</td><td><code>SortedDictionary&lt;char, int&gt;</code></td><td>Dvojice znak → počet + automatické abecední řazení (Red-Black).</td></tr>
+            <tr><td>Ulož unikátní slova</td><td><code>HashSet&lt;string&gt;</code></td><td>Zaručuje unikátnost, test existence a vložení v O(1).</td></tr>
+            <tr><td>Ulož unikátní slova abecedně</td><td><code>SortedSet&lt;string&gt;</code></td><td>Unikátnost + automatické seřazení (Red-Black, O(log n)).</td></tr>
+            <tr><td>Studenti a jejich známky</td><td><code>Dictionary&lt;string, List&lt;int&gt;&gt;</code></td><td>Rychlé nalezení studenta O(1), hodnota je seznam jeho známek.</td></tr>
+            <tr><td>Generování sportky seřazeně</td><td><code>SortedSet&lt;int&gt;</code></td><td>Čísla se nesmí opakovat a chceme je rovnou vzestupně seřazená.</td></tr>
+            <tr><td>Slovník ČJ → AJ</td><td><code>Dictionary&lt;string, string&gt;</code></td><td>Překlad podle klíče v O(1); pro abecední výpis <code>SortedDictionary</code>.</td></tr>
+            <tr><td>Žebříček hráčů podle skóre</td><td><code>SortedDictionary&lt;int, List&lt;string&gt;&gt;</code></td><td>Řadí podle skóre (seznam řeší shodu skóre); jednorázově stačí <code>List</code> + <code>Sort</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 9. INTERAKTIVNÍ TEST -->
+    <section id="test">
+      <h2><span class="num">9</span> Cvičný test (výběrové i otevřené otázky)</h2>
+
+      <h3>Část A: Výběrové otázky (klikni na odpověď)</h3>
+      <div class="score-bar">
+        <span id="scoreText">Zodpovězeno: 0 / 10 · Správně: 0</span>
+        <button class="btn" id="resetBtn" type="button">Resetovat test</button>
+      </div>
+      <div id="quizContainer"></div>
+
+      <h3>Část B: Otevřené otázky (zkus si odpovědět a pak rozklikni)</h3>
+
+      <details class="open-q">
+        <summary>1. Můžu použít binární vyhledávání na seřazený lineární spojový seznam? Zdůvodni a uveď složitost.</summary>
+        <div class="open-ans">
+          <strong>Ne (nedává smysl).</strong> Binární vyhledávání vyžaduje přímý přístup na prostřední prvek v čase <strong>O(1)</strong>. Spojový seznam musí pro nalezení středu projít prvky postupně v <strong>O(n)</strong>, takže celková složitost zůstane <strong>O(n)</strong>. Pro binární hledání je potřeba seřazené pole / <code>List&lt;T&gt;</code>, případně vyvážený BST.
+        </div>
+      </details>
+
+      <details class="open-q">
+        <summary>2. Co se stane, když do obyčejného BST postupně vložíš čísla 10, 20, 30, 40, 50? Jak tomu předejít?</summary>
+        <div class="open-ans">
+          Strom <strong>zdegeneruje na lineární spojový seznam</strong> (všechny prvky jdou doprava). Výška stromu bude rovna <em>n</em> (5 uzlů) a složitost vyhledávání, vkládání i mazání se zhorší z O(log n) na <strong>O(n)</strong>. Předejdeme tomu použitím samovyvažujícího stromu (<strong>AVL</strong> nebo <strong>Red-Black</strong>).
+        </div>
+      </details>
+
+      <details class="open-q">
+        <summary>3. Popiš 3 případy, které mohou nastat při mazání uzlu v BST.</summary>
+        <div class="open-ans">
+          (1) <strong>Uzel je list (0 potomků):</strong> jednoduše se odpojí od rodiče.<br/>
+          (2) <strong>Uzel má 1 potomka:</strong> rodič mazaného uzlu se napojí přímo na tohoto jediného potomka.<br/>
+          (3) <strong>Uzel má 2 potomky:</strong> nahradíme jeho klíč <em>nejmenším prvkem z pravého podstromu</em> (inorder následník) nebo <em>největším z levého podstromu</em> (inorder předchůdce) a ten náhradní uzel pak smažeme.
+        </div>
+      </details>
+
+      <details class="open-q">
+        <summary>4. Porovnej Dictionary&lt;K,V&gt; a SortedDictionary&lt;K,V&gt; (interní struktura, složitosti, kdy kterou použít).</summary>
+        <div class="open-ans">
+          <code>Dictionary</code> používá <strong>hashovací tabulku</strong> – operace v průměru <strong>O(1)</strong>, ale <strong>neudržuje pořadí</strong>. Použijeme ho, když chceme maximální rychlost.<br/>
+          <code>SortedDictionary</code> používá <strong>Red-Black strom</strong> – operace garantovaně <strong>O(log n)</strong> a <strong>klíče jsou stále seřazené</strong>. Použijeme ho pro abecední výpis, min/max nebo intervalové dotazy.
+        </div>
+      </details>
+
+      <details class="open-q">
+        <summary>5. Co je kolize v hashovací tabulce a jaké jsou 3 způsoby jejího řešení?</summary>
+        <div class="open-ans">
+          <strong>Kolize</strong> nastane, když hashovací funkce pro dva různé klíče vrátí stejný index.<br/>
+          Řešení: (1) <strong>Zřetězení</strong> (lineární spojový seznam na indexu), (2) <strong>Lineární zkoušení</strong> (první další volné místo – trpí shlukováním nad 75 % zaplnění), (3) <strong>Double hashing</strong> (druhá hashovací funkce určuje krok posunu – eliminuje shlukování).
+        </div>
+      </details>
+
+      <details class="open-q">
+        <summary>6. Porovnej List&lt;T&gt; (pole) a LinkedList&lt;T&gt; (spojový seznam) z hlediska přístupu, vkládání a paměti.</summary>
+        <div class="open-ans">
+          <strong>Přístup na index:</strong> <code>List</code> O(1) vs. <code>LinkedList</code> O(n).<br/>
+          <strong>Vložení/mazání na začátku:</strong> <code>List</code> O(n) (posun prvků) vs. <code>LinkedList</code> O(1) (přehození referencí).<br/>
+          <strong>Paměť:</strong> <code>List</code> leží souvisle v paměti (rychlá cache), <code>LinkedList</code> potřebuje paměť navíc pro reference <code>prev</code>/<code>next</code>.
+        </div>
+      </details>
+
+      <details class="open-q">
+        <summary>7. Vyhodnoť pomocí zásobníku postfixový výraz: 5 1 2 + 4 * + 3 +</summary>
+        <div class="open-ans">
+          <code>5, 1, 2</code> → zásobník <code>[5, 1, 2]</code><br/>
+          <code>+</code> → 1 + 2 = 3 → <code>[5, 3]</code><br/>
+          <code>4</code> → <code>[5, 3, 4]</code><br/>
+          <code>*</code> → 3 * 4 = 12 → <code>[5, 12]</code><br/>
+          <code>+</code> → 5 + 12 = 17 → <code>[17]</code><br/>
+          <code>3</code> → <code>[17, 3]</code><br/>
+          <code>+</code> → 17 + 3 = <strong>20</strong>.
+        </div>
+      </details>
+    </section>
+
+    <footer>
+      Připraveno ze studijních materiálů (Zásobník a fronta · Stromy &amp; BST · AVL/Red-Black · Hashovací tabulky). Pro tisk do PDF stačí stisknout <code>Ctrl + P</code>.
+    </footer>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        q: "1. Jaká je časová složitost vyhledání prvku v nevyváženém BST v nejhorším případě?",
+        opts: ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+        ans: 2,
+        exp: "Při vkládání seřazených prvků strom zdegeneruje na lineární spojový seznam o výšce n → O(n)."
+      },
+      {
+        q: "2. Který průchod BST vypíše všechny klíče vzestupně seřazené?",
+        opts: ["Preorder (K-L-P)", "Inorder (L-K-P)", "Postorder (L-P-K)", "Průchod do šířky (BFS)"],
+        ans: 1,
+        exp: "Inorder jde nejdřív do levého podstromu (menší), pak vypíše kořen, pak pravý podstrom (větší)."
+      },
+      {
+        q: "3. Jaká interní struktura stojí za SortedSet<T> a SortedDictionary<K,V> v C#?",
+        opts: ["Hashovací tabulka", "AVL strom", "Red-Black strom", "Obousměrný spojový seznam"],
+        ans: 2,
+        exp: "Standardní knihovny (.NET) používají Red-Black strom, protože má méně rotací při úpravách než AVL."
+      },
+      {
+        q: "4. Kterou strukturu použiješ pro nejkratší cestu koněm na šachovnici (BFS)?",
+        opts: ["Stack<T> (zásobník)", "Queue<T> (fronta)", "HashSet<T>", "Nevyvážený BST"],
+        ans: 1,
+        exp: "Prohledávání do šířky (BFS) používá frontu (FIFO) – prohledává po vrstvách, takže najde nejkratší cestu."
+      },
+      {
+        q: "5. Co platí pro třídu Hashtable v C#?",
+        opts: [
+          "Je to generická kolekce v System.Collections.Generic.",
+          "Klíče mohou být null, hodnoty nesmí být null.",
+          "Klíče musí být unikátní a nesmí být null, hodnoty mohou být null i duplicitní.",
+          "Automaticky udržuje klíče seřazené."
+        ],
+        ans: 2,
+        exp: "Hashtable je starší negenerická kolekce (System.Collections); klíče jsou unikátní a non-null, hodnoty mohou být null i duplicitní."
+      },
+      {
+        q: "6. Jaká je časová složitost vložení prvku na začátek List<T> vs. LinkedList<T>?",
+        opts: [
+          "List: O(1), LinkedList: O(n)",
+          "List: O(n), LinkedList: O(1)",
+          "Obě O(1)",
+          "Obě O(n)"
+        ],
+        ans: 1,
+        exp: "List<T> musí posunout všechny existující prvky v poli (O(n)), LinkedList<T> jen přehodí reference (O(1))."
+      },
+      {
+        q: "7. Které tvrzení o AVL a Red-Black stromech je PRAVDIVÉ?",
+        opts: [
+          "Red-Black strom je přísněji vyvážený než AVL.",
+          "AVL strom vyžaduje méně rotací při vkládání než Red-Black.",
+          "AVL má přísnější vyvážení (|hL − hP| ≤ 1) a rychlejší vyhledávání, Red-Black má méně rotací.",
+          "Ani jeden negarantuje O(log n) v nejhorším případě."
+        ],
+        ans: 2,
+        exp: "AVL drží přísné vyvážení (rychlejší čtení), Red-Black méně rotuje při vkládání a mazání."
+      },
+      {
+        q: "8. Která metoda řešení kolizí v hashovací tabulce eliminuje shlukování (clustering)?",
+        opts: ["Lineární zkoušení (+1)", "Double hashing", "Binární vyhledávání", "Přihrádkové třídění"],
+        ans: 1,
+        exp: "Double hashing používá druhou hashovací funkci pro výpočet kroku posunu, čímž rozbíjí shluky."
+      },
+      {
+        q: "9. Jaká je složitost nalezení minima v Dictionary (hash) vs. ve vyváženém BST?",
+        opts: [
+          "Hash: O(1), vyvážený BST: O(log n)",
+          "Hash: O(n), vyvážený BST: O(log n)",
+          "Hash: O(log n), vyvážený BST: O(1)",
+          "Obě O(1)"
+        ],
+        ans: 1,
+        exp: "Hashovací tabulka data neřadí, musí se projít celá (O(n)). V BST stačí jít pořád doleva (O(log n))."
+      },
+      {
+        q: "10. Která operace má u seřazeného pole složitost O(n)?",
+        opts: [
+          "Přístup k i-tému prvku",
+          "Binární vyhledávání prvku",
+          "Vložení nového prvku na správné místo (se zachováním seřazení)",
+          "Nalezení maxima"
+        ],
+        ans: 2,
+        exp: "I když místo najdeme v O(log n), musíme posunout všechny prvky za ním → O(n)."
+      }
+    ];
+
+    const container = document.getElementById("quizContainer");
+    const scoreText = document.getElementById("scoreText");
+    let answered = 0;
+    let correct = 0;
+
+    function updateScore() {
+      scoreText.textContent = `Zodpovězeno: ${answered} / ${questions.length} · Správně: ${correct}`;
+    }
+
+    function renderQuiz() {
+      container.innerHTML = "";
+      answered = 0;
+      correct = 0;
+      updateScore();
+
+      questions.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "quiz-item";
+
+        const qEl = document.createElement("div");
+        qEl.className = "quiz-q";
+        qEl.textContent = item.q;
+        div.appendChild(qEl);
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "quiz-options";
+
+        const fb = document.createElement("div");
+        fb.className = "quiz-feedback";
+
+        item.opts.forEach((opt, oi) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-opt";
+          btn.textContent = `${String.fromCharCode(97 + oi)}) ${opt}`;
+          btn.addEventListener("click", () => {
+            if (div.dataset.done) return;
+            div.dataset.done = "1";
+            answered++;
+            const allBtns = optsDiv.querySelectorAll("button");
+            allBtns.forEach((b, bi) => {
+              b.disabled = true;
+              if (bi === item.ans) b.classList.add("correct");
+            });
+            if (oi === item.ans) {
+              correct++;
+              fb.className = "quiz-feedback show ok";
+              fb.textContent = "✓ Správně! " + item.exp;
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "quiz-feedback show err";
+              fb.textContent = "✗ Špatně. " + item.exp;
+            }
+            updateScore();
+          });
+          optsDiv.appendChild(btn);
+        });
+
+        div.appendChild(optsDiv);
+        div.appendChild(fb);
+        container.appendChild(div);
+      });
+    }
+
+    document.getElementById("resetBtn").addEventListener("click", renderQuiz);
+    renderQuiz();
+  </script>
+</body>
+</html>

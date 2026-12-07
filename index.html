@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Výpisky: Datové struktury</title>
-  <meta name="description" content="Kompletní výpisky k testu z datových struktur: pole a spojové seznamy, zásobník a fronta, BST, AVL a Red-Black stromy, hashovací tabulky, tabulka složitostí a cvičný test." />
+  <meta name="description" content="Teorie k testu z datových struktur: pole a spojové seznamy, zásobník a fronta, BST, AVL a Red-Black stromy, hashovací tabulky, tabulka složitostí a cvičný test." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap&subset=latin-ext" rel="stylesheet" />
@@ -221,14 +221,17 @@
     /* ============ SECTIONS ============ */
     section { padding-top: 56px; }
     .sec-head {
-      display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; align-items: baseline;
+      display: grid; grid-template-columns: auto minmax(0, 1fr);
+      column-gap: 16px; row-gap: 4px; align-items: baseline;
       margin-bottom: 22px;
     }
+    .sec-kicker { grid-column: 2; grid-row: 1; }
     .sec-num {
+      grid-column: 1; grid-row: 2;
       font-family: var(--display); font-style: italic; font-weight: 400;
-      font-size: 3.4rem; line-height: .9; color: var(--accent);
-      grid-row: span 2;
+      font-size: clamp(2.2rem, 3.6vw, 2.8rem); line-height: 1; color: var(--accent);
     }
+    .sec-head h2 { grid-column: 2; grid-row: 2; }
     .sec-kicker {
       font-family: var(--sans); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
       color: var(--muted); font-weight: 700;
@@ -256,14 +259,6 @@
       font-size: .95rem;
     }
     .card ul { margin: 0; padding-left: 1.1em; }
-    .card .card-note {
-      margin: 12px 0 4px; padding-top: 10px; border-top: 1px dashed var(--rule);
-      font-size: .88rem; color: var(--ink-2);
-    }
-    .card .ops { list-style: none; padding: 0; }
-    .card .ops li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 5px 0; border-bottom: 1px dotted var(--rule); }
-    .card .ops li:last-child { border-bottom: 0; }
-    .card .ops li > span:first-child { flex: 1; }
     .card .card-tag {
       font-family: var(--sans); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
       font-weight: 700; color: var(--muted); display: block; margin-bottom: 6px;
@@ -356,32 +351,6 @@
     svg .m-info { fill: var(--info); } svg .m-warn { fill: var(--warn); } svg .m-acc { fill: var(--accent); }
     svg .band { fill: var(--paper-2); }
 
-    /* ============ CALLOUTS (chytáky) ============ */
-    .gotchas { display: grid; gap: 16px; margin-top: 8px; counter-reset: g; }
-    .callout {
-      position: relative; background: var(--card);
-      border: 1px solid var(--rule); border-radius: var(--radius);
-      padding: 22px 26px 18px 26px; box-shadow: var(--shadow);
-      font-size: .97rem;
-      border-left: 5px solid var(--info);
-    }
-    .callout.danger { border-left-color: var(--bad); }
-    .callout.warn { border-left-color: var(--warn); }
-    .callout.success { border-left-color: var(--good); }
-    .callout-title {
-      display: block; font-family: var(--display); font-weight: 600; font-size: 1.18rem; line-height: 1.3;
-      margin-bottom: 10px; letter-spacing: -.005em;
-    }
-    .callout-title .tag {
-      display: inline-block; font-family: var(--sans); font-size: .66rem; letter-spacing: .16em; text-transform: uppercase;
-      font-weight: 700; padding: 3px 8px; border-radius: 4px; margin-right: 10px; vertical-align: .25em;
-      background: var(--info-bg); color: var(--info);
-    }
-    .danger .tag { background: var(--bad-bg); color: var(--bad); }
-    .warn .tag { background: var(--warn-bg); color: var(--warn); }
-    .success .tag { background: var(--good-bg); color: var(--good); }
-    .callout ul { margin: 6px 0 0; }
-    .verdict { font-family: var(--sans); font-weight: 700; }
 
     /* ============ TABLES ============ */
     .table-wrap {
@@ -415,9 +384,6 @@
     .legend-row span { display: inline-flex; align-items: center; gap: 6px; }
     .table-note { font-size: .88rem; color: var(--ink-2); margin: 8px 0 4px; }
 
-    .tasks td:nth-child(1) { font-weight: 600; width: 30%; }
-    .tasks td:nth-child(2) { width: 32%; }
-    .tasks td:nth-child(2) code { white-space: normal; word-break: break-word; }
 
     /* ============ QUIZ ============ */
     .score-bar {
@@ -548,23 +514,13 @@
       .hero { grid-template-columns: 1fr; gap: 24px; padding-bottom: 28px; }
       .grid-2 { grid-template-columns: 1fr; }
       .defs li { grid-template-columns: 1fr; gap: 4px; }
-      .sec-num { font-size: 2.6rem; }
-      .sec-head { gap: 4px 14px; }
+      .sec-num { font-size: 2.1rem; }
+      .sec-head { column-gap: 12px; }
       .quiz-options { grid-template-columns: 1fr; }
-      .card, .callout { padding: 18px 18px 14px; }
+      .card { padding: 18px 18px 14px; }
       .scroll-hint { display: block; }
       section { padding-top: 44px; }
       .score-bar { border-radius: 16px; padding: 10px 10px 10px 14px; }
-      /* tasks table → cards */
-      .tasks table, .tasks thead, .tasks tbody, .tasks tr, .tasks td { display: block; width: 100% !important; }
-      .tasks thead { display: none; }
-      .tasks tr { padding: 14px 16px; border-bottom: 1px solid var(--rule); }
-      .tasks tbody tr:last-child { border-bottom: 0; }
-      .tasks td { padding: 3px 0; border: 0; }
-      .tasks td::before {
-        content: attr(data-label); display: block; font-size: .64rem; letter-spacing: .14em; text-transform: uppercase;
-        color: var(--muted); font-weight: 700; margin-top: 4px;
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -580,7 +536,7 @@
       .shell { display: block; }
       main { padding: 0; }
       section { padding-top: 18px; break-inside: auto; }
-      figure.fig, .callout, .card, .quiz-item, details.open-q, .table-wrap { break-inside: avoid; box-shadow: none; }
+      figure.fig, .card, .quiz-item, details.open-q, .table-wrap { break-inside: avoid; box-shadow: none; }
       .fig-scroll > svg { min-width: 0; }
       .score-bar { position: static; }
       details.open-q .open-ans { display: block !important; }
@@ -632,9 +588,7 @@
           <li><a href="#vyvazovane"><span class="n">4</span><span>AVL &amp; Red-Black</span></a></li>
           <li><a href="#hash"><span class="n">5</span><span>Hashovací tabulky</span></a></li>
           <li><a href="#srovnani"><span class="n">6</span><span>Tabulka složitostí</span></a></li>
-          <li><a href="#chytaky"><span class="n">7</span><span>Chytáky</span></a></li>
-          <li><a href="#ulohy"><span class="n">8</span><span>Výběr struktury</span></a></li>
-          <li><a href="#test"><span class="n">9</span><span>Test &amp; otázky</span></a></li>
+          <li><a href="#test"><span class="n">7</span><span>Test &amp; otázky</span></a></li>
         </ol>
       </nav>
       <div class="side-foot">
@@ -657,11 +611,6 @@
           <div>
             <div class="kicker">Studijní výpisky · Algoritmy &amp; datové struktury</div>
             <h1>Datové struktury<em>kompletní výpisky k testu</em></h1>
-            <p class="lede">
-              Přehledné zpracování okruhů <strong>Zásobník a fronta</strong>, <strong>Stromy &amp; BST</strong>,
-              <strong>AVL / Red-Black stromy</strong>, <strong>Hashovací tabulky</strong> a jejich
-              <strong>porovnání s lineárními datovými strukturami</strong> včetně nákresů, časových složitostí a interaktivního testu.
-            </p>
             <div class="hero-tags">
               <span class="hero-tag">Časové složitosti Big-O</span>
               <span class="hero-tag">Pole vs. Spojový seznam</span>
@@ -699,33 +648,29 @@
             <div class="sec-kicker">Pole · List · Spojový seznam</div>
             <h2>Lineární datové struktury</h2>
           </div>
-          <p>
-            Lineární struktury ukládají prvky sekvenčně za sebou – každý prvek má nejvýše jednoho předchůdce a jednoho následníka.
-            Rozhodující rozdíl je v tom, <strong>jak leží v paměti</strong>.
-          </p>
 
           <div class="grid-2">
             <div class="card">
               <span class="card-tag">Souvislý blok</span>
-              <h4>Pole (<code>T[]</code>) a Dynamický seznam (<code>List&lt;T&gt;</code>)</h4>
+              <h4>Pole (<code>T[]</code>) a <code>List&lt;T&gt;</code></h4>
               <ul>
-                <li><strong>Paměť:</strong> souvislý blok paměti za sebou.</li>
-                <li><strong>Přístup podle indexu <code>a[i]</code>:</strong> <span class="badge b-green">O(1)</span> – adresa se spočítá přímo: <code>adresa(a[i]) = base + i × velikost</code>.</li>
-                <li><strong>Vyhledávání:</strong> neseřazené <span class="badge b-amber">O(n)</span>, seřazené (binární) <span class="badge b-blue">O(log n)</span> – pro <em>n</em> ≥ 1 prvků nejvýše <code>⌊log₂ n⌋ + 1</code> porovnání.</li>
-                <li><strong>Vložení/mazání na začátku nebo uprostřed:</strong> <span class="badge b-amber">O(n)</span> (nutné posouvat prvky).</li>
-                <li><strong>Vložení nového prvku do seřazeného <code>List&lt;T&gt;</code> / částečně zaplněného pole (se zachováním seřazení):</strong> místo najdu binárně v O(log n), ale posun prvků stojí v nejhorším případě <span class="badge b-amber">Θ(n)</span>.</li>
-                <li><strong>Vložení na konec (<code>List.Add</code>):</strong> amortizovaně <span class="badge b-green">O(1)</span> (při zvětšení vnitřního pole jednorázově O(n)).</li>
+                <li><strong>Paměť:</strong> souvislý blok → adresa se spočítá: <code>base + i × velikost</code>.</li>
+                <li><strong>Přístup <code>a[i]</code>:</strong> <span class="badge b-green">O(1)</span></li>
+                <li><strong>Hledání:</strong> neseřazené <span class="badge b-amber">O(n)</span>; seřazené binárně <span class="badge b-blue">O(log n)</span> (max. <code>⌊log₂ n⌋ + 1</code> porovnání).</li>
+                <li><strong>Vložení / mazání na začátku či uprostřed:</strong> <span class="badge b-amber">O(n)</span> – posun prvků. V seřazeném poli: místo binárně O(log n), posun Θ(n).</li>
+                <li><strong>Přidání na konec (<code>List.Add</code>):</strong> amortizovaně <span class="badge b-green">O(1)</span>; při zvětšení kapacity O(n).</li>
+                <li><strong><code>T[]</code>:</strong> pevná délka – změna délky = nové pole + kopie O(n).</li>
               </ul>
             </div>
             <div class="card">
               <span class="card-tag">Uzly + reference</span>
-              <h4>Lineární spojový seznam (<code>LinkedList&lt;T&gt;</code>)</h4>
+              <h4>Spojový seznam (<code>LinkedList&lt;T&gt;</code>)</h4>
               <ul>
-                <li><strong>Paměť:</strong> uzly rozházené v paměti, propojené referencemi. <code>LinkedList&lt;T&gt;</code> v .NET je <strong>obousměrný</strong> (<code>Next</code> i <code>Previous</code>) – lze ho procházet od začátku (<code>First</code>) i od konce (<code>Last</code>).</li>
-                <li><strong>Přístup na <code>i</code>-tý prvek:</strong> <span class="badge b-amber">O(n)</span> – <code>LinkedList&lt;T&gt;</code> <strong>nemá indexer</strong>, musí se dojít po referencích.</li>
-                <li><strong>Vyhledávání:</strong> lineární, v nejhorším případě <span class="badge b-amber">O(n)</span> – <strong>i když je seřazený!</strong> Binární hledání by sice mělo jen O(log n) porovnání, ale skoky na střed stojí celkem O(n).</li>
-                <li><strong>Vložení/mazání na začátku/konci/u známého uzlu:</strong> <span class="badge b-green">O(1)</span> (jen se přehodí reference).</li>
-                <li><strong>Nevýhoda:</strong> paměť navíc na reference, horší práce s cache CPU.</li>
+                <li><strong>Paměť:</strong> uzly propojené referencemi; v .NET obousměrný (<code>Next</code>/<code>Previous</code>, <code>First</code>/<code>Last</code>).</li>
+                <li><strong>Dojití k i-tému uzlu:</strong> <span class="badge b-amber">O(n)</span> – nemá indexer.</li>
+                <li><strong>Hledání:</strong> <span class="badge b-amber">O(n)</span> v nejhorším případě – i když je seřazený (Obr. 1).</li>
+                <li><strong>Vložení / mazání na začátku, na konci, u známého uzlu:</strong> <span class="badge b-green">O(1)</span></li>
+                <li><strong>Nevýhoda:</strong> paměť navíc na reference, horší využití cache CPU.</li>
               </ul>
             </div>
           </div>
@@ -853,13 +798,13 @@
                 <text class="lbl" x="42" y="472">Porovnání je sice jen O(log n), ale dojít na střed</text>
                 <text class="lbl" x="42" y="491">každého zbývajícího intervalu znamená skákat po Next:</text>
                 <text class="lbl mono" x="42" y="514" font-size="12.5">n/2 + n/4 + n/8 + … ≈ n  →  O(n) skoků</text>
-                <text class="lbl" x="452" y="472">Lineární hledání je také O(n) v nejhorším případě,</text>
-                <text class="lbl" x="452" y="491">takže binární hledání tu nic neušetří.</text>
-                <text class="lbl b" x="452" y="514">⇒ pro O(log n) použij seřazené pole / List&lt;T&gt; nebo BST</text>
+                <text class="lbl" x="452" y="472">Lineární hledání je také O(n) → binární nic neušetří.</text>
+                <text class="lbl b" x="452" y="491">⇒ O(log n): binární hledání v seřazeném poli / List&lt;T&gt;</text>
+                <text class="lbl b" x="452" y="514">nebo jiná struktura – vyvážený BST (sestup kořen → list)</text>
               </svg>
             </div>
             <div class="scroll-hint">← posuň diagram do stran →</div>
-            <figcaption><b>Obr. 1</b><span>Klíčový rozdíl v paměti – proč binární vyhledávání potřebuje přímý přístup O(1). Obě struktury obsahují stejná data a hledáme v nich číslo 71.</span></figcaption>
+            <figcaption><b>Obr. 1</b><span>Hledání 71 ve stejných datech: binární hledání potřebuje přímý přístup O(1) k prostřednímu prvku.</span></figcaption>
           </figure>
         </section>
 
@@ -868,13 +813,13 @@
           <div class="sec-head">
             <div class="sec-num">2</div>
             <div class="sec-kicker">LIFO · FIFO · Halda</div>
-            <h2>Zásobník (Stack), Fronta (Queue) a Prioritní fronta</h2>
+            <h2>Zásobník, fronta a prioritní fronta</h2>
           </div>
 
           <!-- DIAGRAM 2 -->
           <figure class="fig">
             <div class="fig-scroll">
-              <svg viewBox="0 0 880 506" role="img" aria-label="Zásobník LIFO s operacemi Push a Pop, fronta FIFO s Enqueue a Dequeue a vyhodnocení postfixového výrazu pomocí zásobníku">
+              <svg viewBox="0 0 880 266" role="img" aria-label="Zásobník LIFO s operacemi Push, Pop a Peek a fronta FIFO s operacemi Enqueue a Dequeue">
                 <!-- STACK -->
                 <text class="ttl t-info" x="24" y="32">Zásobník (Stack) — LIFO</text>
                 <text class="sub" x="24" y="52">Last In, First Out · .NET Stack&lt;T&gt; = interně pole</text>
@@ -927,127 +872,44 @@
                   <text class="sm mid" x="215" y="248">amort. = při zvětšení pole jednorázově O(n)</text>
                 </g>
 
-                <line class="e-dash" x1="24" y1="272" x2="856" y2="272"/>
-
-                <!-- POSTFIX -->
-                <text class="ttl" x="24" y="302">Mini-ukázka: vyhodnocení postfixu zásobníkem</text>
-                <text class="sub" x="24" y="322">5 1 2 + 4 * + 3 +  ·  číslo = Push · operátor: 1. Pop() = pravý b, 2. Pop() = levý a, Push(a op b)</text>
-
-                <!-- columns: cx = 70 + i*92 -->
-                <g id="pf">
-                  <!-- col 0: 5 -->
-                  <rect class="n-info" x="50" y="338" width="40" height="28" rx="6"/><text class="mono b mid t-info" x="70" y="357" font-size="15">5</text>
-                  <!-- col 1 -->
-                  <rect class="n-info" x="142" y="338" width="40" height="28" rx="6"/><text class="mono b mid t-info" x="162" y="357" font-size="15">1</text>
-                  <!-- col 2 -->
-                  <rect class="n-info" x="234" y="338" width="40" height="28" rx="6"/><text class="mono b mid t-info" x="254" y="357" font-size="15">2</text>
-                  <!-- col 3 -->
-                  <rect class="n-acc" x="326" y="338" width="40" height="28" rx="6"/><text class="mono b mid t-acc" x="346" y="357" font-size="15">+</text>
-                  <!-- col 4 -->
-                  <rect class="n-info" x="418" y="338" width="40" height="28" rx="6"/><text class="mono b mid t-info" x="438" y="357" font-size="15">4</text>
-                  <!-- col 5 -->
-                  <rect class="n-acc" x="510" y="338" width="40" height="28" rx="6"/><text class="mono b mid t-acc" x="530" y="357" font-size="15">*</text>
-                  <!-- col 6 -->
-                  <rect class="n-acc" x="602" y="338" width="40" height="28" rx="6"/><text class="mono b mid t-acc" x="622" y="357" font-size="15">+</text>
-                  <!-- col 7 -->
-                  <rect class="n-info" x="694" y="338" width="40" height="28" rx="6"/><text class="mono b mid t-info" x="714" y="357" font-size="15">3</text>
-                  <!-- col 8 -->
-                  <rect class="n-acc" x="786" y="338" width="40" height="28" rx="6"/><text class="mono b mid t-acc" x="806" y="357" font-size="15">+</text>
-
-                  <!-- arrows token → stack -->
-                  <g>
-                    <line class="e-soft" x1="70" y1="370" x2="70" y2="388" marker-end="url(#m-ink)"/>
-                    <line class="e-soft" x1="162" y1="370" x2="162" y2="388" marker-end="url(#m-ink)"/>
-                    <line class="e-soft" x1="254" y1="370" x2="254" y2="388" marker-end="url(#m-ink)"/>
-                    <line class="e-soft" x1="346" y1="370" x2="346" y2="388" marker-end="url(#m-ink)"/>
-                    <line class="e-soft" x1="438" y1="370" x2="438" y2="388" marker-end="url(#m-ink)"/>
-                    <line class="e-soft" x1="530" y1="370" x2="530" y2="388" marker-end="url(#m-ink)"/>
-                    <line class="e-soft" x1="622" y1="370" x2="622" y2="388" marker-end="url(#m-ink)"/>
-                    <line class="e-soft" x1="714" y1="370" x2="714" y2="388" marker-end="url(#m-ink)"/>
-                    <line class="e-soft" x1="806" y1="370" x2="806" y2="388" marker-end="url(#m-ink)"/>
-                  </g>
-
-                  <!-- stack containers (U) -->
-                  <g class="e" stroke-width="1.8">
-                    <path d="M40 394 V472 H100 V394"/>
-                    <path d="M132 394 V472 H192 V394"/>
-                    <path d="M224 394 V472 H284 V394"/>
-                    <path d="M316 394 V472 H376 V394"/>
-                    <path d="M408 394 V472 H468 V394"/>
-                    <path d="M500 394 V472 H560 V394"/>
-                    <path d="M592 394 V472 H652 V394"/>
-                    <path d="M684 394 V472 H744 V394"/>
-                    <path d="M776 394 V472 H836 V394"/>
-                  </g>
-                  <!-- cells: bottom y=446, then 422, 398 ; w=52 at cx-26 -->
-                  <!-- c0 [5] -->
-                  <rect class="n-good" x="44" y="446" width="52" height="22" rx="3"/><text class="mono b mid" x="70" y="462" font-size="13">5</text>
-                  <!-- c1 [5,1] -->
-                  <rect class="n-paper" x="136" y="446" width="52" height="22" rx="3"/><text class="mono mid" x="162" y="462" font-size="13">5</text>
-                  <rect class="n-good" x="136" y="422" width="52" height="22" rx="3"/><text class="mono b mid" x="162" y="438" font-size="13">1</text>
-                  <!-- c2 [5,1,2] -->
-                  <rect class="n-paper" x="228" y="446" width="52" height="22" rx="3"/><text class="mono mid" x="254" y="462" font-size="13">5</text>
-                  <rect class="n-paper" x="228" y="422" width="52" height="22" rx="3"/><text class="mono mid" x="254" y="438" font-size="13">1</text>
-                  <rect class="n-good" x="228" y="398" width="52" height="22" rx="3"/><text class="mono b mid" x="254" y="414" font-size="13">2</text>
-                  <!-- c3 [5,3] -->
-                  <rect class="n-paper" x="320" y="446" width="52" height="22" rx="3"/><text class="mono mid" x="346" y="462" font-size="13">5</text>
-                  <rect class="n-acc" x="320" y="422" width="52" height="22" rx="3"/><text class="mono b mid t-acc" x="346" y="438" font-size="13">3</text>
-                  <!-- c4 [5,3,4] -->
-                  <rect class="n-paper" x="412" y="446" width="52" height="22" rx="3"/><text class="mono mid" x="438" y="462" font-size="13">5</text>
-                  <rect class="n-paper" x="412" y="422" width="52" height="22" rx="3"/><text class="mono mid" x="438" y="438" font-size="13">3</text>
-                  <rect class="n-good" x="412" y="398" width="52" height="22" rx="3"/><text class="mono b mid" x="438" y="414" font-size="13">4</text>
-                  <!-- c5 [5,12] -->
-                  <rect class="n-paper" x="504" y="446" width="52" height="22" rx="3"/><text class="mono mid" x="530" y="462" font-size="13">5</text>
-                  <rect class="n-acc" x="504" y="422" width="52" height="22" rx="3"/><text class="mono b mid t-acc" x="530" y="438" font-size="13">12</text>
-                  <!-- c6 [17] -->
-                  <rect class="n-acc" x="596" y="446" width="52" height="22" rx="3"/><text class="mono b mid t-acc" x="622" y="462" font-size="13">17</text>
-                  <!-- c7 [17,3] -->
-                  <rect class="n-paper" x="688" y="446" width="52" height="22" rx="3"/><text class="mono mid" x="714" y="462" font-size="13">17</text>
-                  <rect class="n-good" x="688" y="422" width="52" height="22" rx="3"/><text class="mono b mid" x="714" y="438" font-size="13">3</text>
-                  <!-- c8 [20] -->
-                  <rect class="n-acc" x="780" y="446" width="52" height="22" rx="3" stroke-width="2.6"/><text class="mono b mid t-acc" x="806" y="462" font-size="14">20</text>
-
-                  <!-- captions -->
-                  <text class="sm mid" x="70" y="492">push</text>
-                  <text class="sm mid" x="162" y="492">push</text>
-                  <text class="sm mid" x="254" y="492">push</text>
-                  <text class="sm mid b t-acc" x="346" y="492">1 + 2 = 3</text>
-                  <text class="sm mid" x="438" y="492">push</text>
-                  <text class="sm mid b t-acc" x="530" y="492">3 × 4 = 12</text>
-                  <text class="sm mid b t-acc" x="622" y="492">5 + 12 = 17</text>
-                  <text class="sm mid" x="714" y="492">push</text>
-                  <text class="sm mid b t-acc" x="806" y="492">17 + 3 = 20</text>
-                </g>
               </svg>
             </div>
             <div class="scroll-hint">← posuň diagram do stran →</div>
-            <figcaption><b>Obr. 2</b><span>Princip LIFO (zásobník) vs. FIFO (fronta) a krok za krokem vyhodnocení postfixového výrazu – na konci zůstane v zásobníku výsledek 20.</span></figcaption>
+            <figcaption><b>Obr. 2</b><span>LIFO (zásobník) vs. FIFO (fronta).</span></figcaption>
           </figure>
 
           <div class="grid-2">
             <div class="card">
               <span class="card-tag">LIFO</span>
-              <h4>Typické použití Zásobníku (<code>Stack&lt;T&gt;</code>)</h4>
+              <h4>Zásobník (<code>Stack&lt;T&gt;</code>)</h4>
               <ul>
-                <li><strong>Prohledávání do hloubky (DFS)</strong> – grafy a stromy.</li>
-                <li><strong>Vyhodnocení postfixového výrazu</strong> (např. <code>5 1 2 + 4 * + 3 +</code> = 20). <strong>Pozor na pořadí:</strong> první <code>Pop()</code> vrátí <strong>pravý</strong> operand, druhý <code>Pop()</code> <strong>levý</strong> – rozhoduje u <code>−</code> a <code>/</code> (<code>8 2 -</code> = 8 − 2). Ošetři chyby (málo operandů, na konci ≠ 1 prvek, dělení nulou) a desetinná čísla (<code>double.Parse</code> s <code>CultureInfo</code>).</li>
-                <li><strong>Kontrola správného uzávorkování</strong> <code>()</code>, <code>[]</code>, <code>{}</code> – na zásobník ukládej i <strong>pozici</strong> závorky, ať umíš ohlásit, kde je chyba.</li>
-                <li><strong>Nahrazení rekurze explicitním zásobníkem.</strong></li>
-                <li>Historie <em>Zpět (Undo)</em>.</li>
+                <li><strong>Princip:</strong> LIFO – odebírá se naposledy vložený prvek.</li>
+                <li><strong>Operace:</strong> <code>Push</code> amortizovaně <span class="badge b-green">O(1)</span> (zvětšení pole O(n)); <code>Pop</code>, <code>Peek</code> <span class="badge b-green">O(1)</span>.</li>
+                <li><strong>Implementace:</strong> pole (.NET) nebo spojový seznam (vždy O(1), bez zvětšování).</li>
+                <li><strong>Použití:</strong> DFS, kontrola závorek, vyhodnocení postfixu, nahrazení rekurze, Undo.</li>
+                <li><strong>Postfix:</strong> první <code>Pop()</code> = pravý operand, druhý = levý (rozhoduje u <code>−</code> a <code>/</code>).</li>
               </ul>
-              <p class="card-note"><code>Stack&lt;T&gt;</code> je v .NET postavený na <strong>poli</strong>: <code>Push</code> amortizovaně <span class="badge b-green">O(1)</span> (při zvětšení pole jednorázově O(n)), <code>Pop</code>/<code>Peek</code> <span class="badge b-green">O(1)</span>. Spojový seznam je jen alternativní implementace abstraktního zásobníku.</p>
             </div>
             <div class="card">
               <span class="card-tag">FIFO</span>
-              <h4>Typické použití Fronty (<code>Queue&lt;T&gt;</code>)</h4>
+              <h4>Fronta (<code>Queue&lt;T&gt;</code>)</h4>
               <ul>
-                <li><strong>Prohledávání do šířky (BFS)</strong> – např. <strong>nejkratší cesta koněm na šachovnici</strong>; pro výpis cesty si u každého pole ukládej <strong>předchůdce</strong> a cestu pak zrekonstruuj pozpátku od cíle.</li>
-                <li><strong>Tisková fronta</strong>, plánování procesů, buffery.</li>
-                <li><strong>Přihrádkové třídění</strong> (Bucket / Radix sort).</li>
-                <li><strong>Prioritní fronta (<code>PriorityQueue&lt;TElement, TPriority&gt;</code>):</strong> interně <strong>min-halda (Heap)</strong>. <code>Enqueue</code> amortizovaně <span class="badge b-blue">O(log n)</span> (při zvětšení pole O(n)); <code>Peek</code> <span class="badge b-green">O(1)</span> a <code>Dequeue</code> <span class="badge b-blue">O(log n)</span> pracují s prvkem s <strong>nejmenší prioritou podle compareru</strong>. Obrácený comparer dá max-prioritu, ale jedna halda neumí min i max zároveň v O(1).</li>
+                <li><strong>Princip:</strong> FIFO – odebírá se nejdéle čekající prvek.</li>
+                <li><strong>Operace:</strong> <code>Enqueue</code> amortizovaně <span class="badge b-green">O(1)</span> (zvětšení pole O(n)); <code>Dequeue</code>, <code>Peek</code> <span class="badge b-green">O(1)</span>.</li>
+                <li><strong>Implementace:</strong> kruhové pole (.NET) nebo spojový seznam.</li>
+                <li><strong>BFS:</strong> prochází graf po vrstvách a v neohodnoceném grafu najde nejkratší cestu podle počtu hran.</li>
+                <li><strong>Další použití:</strong> tisková fronta, plánování procesů, buffery.</li>
               </ul>
-              <p class="card-note"><code>Queue&lt;T&gt;</code> (kruhové pole): <code>Enqueue</code> amortizovaně <span class="badge b-green">O(1)</span> (při zvětšení pole O(n)), <code>Dequeue</code>/<code>Peek</code> <span class="badge b-green">O(1)</span>.</p>
             </div>
+          </div>
+          <div class="card">
+            <span class="card-tag">Halda</span>
+            <h4>Prioritní fronta (<code>PriorityQueue&lt;TElement, TPriority&gt;</code>)</h4>
+            <ul>
+              <li><strong>Princip:</strong> odebírá prvek s nejvyšší prioritou, ne nejstarší.</li>
+              <li><strong>Implementace:</strong> běžně min- nebo max-halda; v .NET min-heap podle komparátoru (obrácený komparátor → max).</li>
+              <li><strong>Operace:</strong> <code>Enqueue</code>, <code>Dequeue</code> <span class="badge b-blue">O(log n)</span>; <code>Peek</code> <span class="badge b-green">O(1)</span>. Jedna halda dá v O(1) jen min, nebo jen max.</li>
+            </ul>
           </div>
         </section>
 
@@ -1056,24 +918,25 @@
           <div class="sec-head">
             <div class="sec-num">3</div>
             <div class="sec-kicker">Grafy · Stromy · BST</div>
-            <h2>Teorie grafů, Stromy a Binární vyhledávací strom (BST)</h2>
+            <h2>Grafy, stromy a binární vyhledávací strom</h2>
           </div>
 
           <ul class="defs">
-            <li><span class="term">Graf</span><span>Množina uzlů (vrcholů) a hran. Může být orientovaný/neorientovaný a ohodnocený/neohodnocený. V C# např. <code>Dictionary&lt;int, List&lt;int&gt;&gt;</code>.</span></li>
-            <li><span class="term">Strom</span><span>Speciální případ <strong>souvislého grafu bez cyklů</strong> (pro <em>n</em> uzlů má přesně <em>n</em> − 1 hran).</span></li>
-            <li><span class="term">Zakořeněný strom</span><span>Má <strong>kořen</strong> (bez předchůdce), <strong>listy</strong> (bez potomků); každý uzel kromě kořene má právě jednoho předchůdce.</span></li>
-            <li><span class="term">Binární strom</span><span>Každý uzel má nejvýše 2 potomky (levý, pravý). <strong>Výška <em>h</em></strong> = počet <strong>hran</strong> na nejdelší cestě z kořene do listu. Neprázdný binární strom o <em>n</em> uzlech má výšku <strong>min ⌊log₂ n⌋, max n − 1</strong> (kdo počítá výšku v uzlech, má o 1 víc: ⌊log₂ n⌋ + 1 až n). Použití: aritmetický výraz, dekódování Morseovky, strom hry.</span></li>
-            <li><span class="term">Další stromy ze cvičení</span><span><em>Obecný strom</em> (struktura složek – libovolný počet potomků), <em>Prefixový strom (Trie)</em> – každý uzel je jedno písmeno, cesta od kořene tvoří slovo (našeptávač).</span></li>
+            <li><span class="term">Graf</span><span>Množina vrcholů a hran; orientovaný / neorientovaný, ohodnocený / neohodnocený.</span></li>
+            <li><span class="term">Strom</span><span>Souvislý graf bez cyklů; <em>n</em> uzlů → <em>n</em> − 1 hran.</span></li>
+            <li><span class="term">Zakořeněný strom</span><span><strong>Kořen</strong> nemá předchůdce, <strong>listy</strong> nemají potomky; každý jiný uzel má právě 1 předchůdce.</span></li>
+            <li><span class="term">Binární strom</span><span>Každý uzel má nejvýše 2 potomky (levý, pravý).</span></li>
+            <li><span class="term">Výška <em>h</em></span><span>Počet <strong>hran</strong> nejdelší cesty kořen → list. Binární strom s <em>n</em> uzly: <strong>⌊log₂ n⌋</strong> až <strong>n − 1</strong>.</span></li>
+            <li><span class="term">Trie (prefixový strom)</span><span>Hrany odpovídají znakům, uzly reprezentují prefixy, konec slova je označený.</span></li>
           </ul>
 
           <h3>Binární vyhledávací strom (BST)</h3>
-          <p>
-            Binární strom s pravidlem uspořádání podle klíče (bez duplicit):
-            <strong>levý podstrom</strong> obsahuje pouze klíče <strong>menší</strong> než klíč uzlu,
-            <strong>pravý podstrom</strong> obsahuje pouze klíče <strong>větší</strong> než klíč uzlu.
-            Operace, které jdou po jedné cestě od kořene (<code>Hledej</code>, <code>Vloz</code>, <code>Zrus</code>, <code>Min</code>, <code>Max</code>), mají složitost <span class="badge b-blue">O(h)</span> – ve vyváženém stromu <strong>O(log n)</strong>, v degenerovaném <strong>O(n)</strong>.
-          </p>
+          <ul>
+            <li><strong>Pravidlo:</strong> levý podstrom &lt; klíč uzlu &lt; pravý podstrom (bez duplicit).</li>
+            <li><strong>Hledání, vložení, mazání, min, max:</strong> jedna cesta od kořene → <span class="badge b-blue">O(h)</span> – vyvážený <span class="badge b-blue">O(log n)</span>, degenerovaný <span class="badge b-red">O(n)</span>.</li>
+            <li><strong>Min / max:</strong> od kořene stále doleva / doprava.</li>
+            <li><strong>Degenerace:</strong> seřazený vstup → každý klíč jde na stejnou stranu → výška n − 1.</li>
+          </ul>
 
           <!-- DIAGRAM 3 -->
           <figure class="fig">
@@ -1081,7 +944,7 @@
               <svg viewBox="0 0 880 380" role="img" aria-label="Vyvážený BST s výškou log n proti degenerovanému BST, který se chová jako spojový seznam">
                 <!-- LEFT balanced -->
                 <text class="ttl t-good" x="24" y="32">Vyvážený BST — výška h = 2 = ⌊log₂ 5⌋</text>
-                <text class="sub" x="24" y="52">Vložení: 30, 16, 86, 14, 18 (příklad z Program.cs)</text>
+                <text class="sub" x="24" y="52">Pořadí vložení: 30, 16, 86, 14, 18</text>
                 <rect class="n-good" x="298" y="68" width="118" height="26" rx="13"/>
                 <text class="mono b t-good mid" x="357" y="85.5" font-size="12">O(h) = O(log n)</text>
 
@@ -1284,26 +1147,12 @@
             <figcaption><b>Obr. 4</b><span>Čísla v kroužcích = pořadí, ve kterém průchod uzel vypíše. Strom 30, 16, 86, 14, 18. (K = kořen, L = levý, P = pravý podstrom.)</span></figcaption>
           </figure>
 
-          <div class="grid-2">
-            <div class="card">
-              <span class="card-tag">Rekurze / Stack</span>
-              <h4>Do hloubky (DFS – rekurze / <code>Stack</code>)</h4>
-              <ul>
-                <li><strong>Inorder (L → K → P):</strong> v BST vypíše klíče <strong>vzestupně seřazené</strong>! Pro strom výše: <code>14, 16, 18, 30, 86</code>.</li>
-                <li><strong>Preorder (K → L → P):</strong> vhodný pro uložení/kopii stromu. Výpis: <code>30, 16, 14, 18, 86</code>. Samotný preorder jednoznačně zrekonstruuje <strong>BST s unikátními klíči</strong> (vkládáním v tomto pořadí); obecný binární strom potřebuje navíc značky <code>null</code> pro chybějící potomky.</li>
-                <li><strong>Postorder (L → P → K):</strong> vhodný pro mazání stromu / postfix. Výpis: <code>14, 18, 16, 86, 30</code>.</li>
-              </ul>
-            </div>
-            <div class="card">
-              <span class="card-tag">Queue</span>
-              <h4>Do šířky (BFS – <code>Queue</code>)</h4>
-              <ul>
-                <li>Vypisuje strom <strong>po patrech (úrovních)</strong> od kořene dolů.</li>
-                <li>Pro strom výše: <code>30, 16, 86, 14, 18</code>.</li>
-                <li>Používá frontu (<code>Enqueue</code> kořen, pak postupně vkládat levého a pravého potomka).</li>
-              </ul>
-            </div>
-          </div>
+          <ul>
+            <li><strong>Inorder (L → K → P):</strong> v BST klíče vzestupně seřazené.</li>
+            <li><strong>Preorder (K → L → P):</strong> kořen první → kopie / uložení stromu.</li>
+            <li><strong>Postorder (L → P → K):</strong> kořen poslední → mazání stromu, postfixový zápis výrazu.</li>
+            <li><strong>BFS (fronta):</strong> po úrovních od kořene.</li>
+          </ul>
 
           <h3>3 případy mazání uzlu v BST (<code>Zrus</code>)</h3>
 
@@ -1390,36 +1239,6 @@
             <div class="scroll-hint">← posuň diagram do stran →</div>
             <figcaption><b>Obr. 5</b><span>Tři případy mazání uzlu v BST: červeně mazaný uzel, zeleně nové napojení. 3. případ zachovává uspořádání BST. Když se maže kořen, musí se aktualizovat i reference na kořen.</span></figcaption>
           </figure>
-
-          <h3>Operace BST a praktické úlohy ze cvičení</h3>
-          <div class="grid-2">
-            <div class="card">
-              <span class="card-tag">Operace nad stromem</span>
-              <h4>Co umět naprogramovat (a jakou to má složitost)</h4>
-              <ul class="ops">
-                <li><span><strong>Počet vrcholů</strong> – rekurzivně 1 + levý + pravý</span><span class="badge b-amber">O(n)</span></li>
-                <li><span><strong>Výška stromu</strong> – 1 + max(výška L, výška P); prázdný = −1 (v hranách)</span><span class="badge b-amber">O(n)</span></li>
-                <li><span><strong>Počet listů</strong> – uzel bez obou potomků</span><span class="badge b-amber">O(n)</span></li>
-                <li><span><strong>2. největší hodnota</strong> – jdi doprava k maximu; má-li max levý podstrom, vezmi jeho maximum, jinak rodiče</span><span class="badge b-blue">O(h)</span></li>
-                <li><span><strong>Počet vrcholů v intervalu</strong> [a, b] – podstromy mimo interval se přeskočí</span><span class="badge b-blue">O(h + k)</span></li>
-                <li><span><strong>Kontrola vyváženosti</strong> – postorder: výšky zdola, |hL − hP| ≤ 1 v každém uzlu</span><span class="badge b-amber">O(n)</span></li>
-              </ul>
-              <p class="card-note"><em>k</em> = počet vrcholů v intervalu; bez ořezávání podstromů je to O(n).</p>
-            </div>
-            <div class="card">
-              <span class="card-tag">Praktické úlohy</span>
-              <h4>Stromy v praxi</h4>
-              <ul>
-                <li><strong>Výrazový strom:</strong> operátory ve vnitřních uzlech, čísla v listech. <em>Uzávorkovaný inorder</em> vypíše infix <code>((1 + 2) * 4)</code>, vyhodnocení = postorder (nejdřív oba podstromy, pak operátor).</li>
-                <li><strong>Dekódování Morseovky:</strong> binární strom – <strong>tečka = vlevo</strong>, <strong>čárka = vpravo</strong>; písmeno je v uzlu, kde kód skončí.</li>
-                <li><strong>Trie (prefixový strom):</strong> kořen = prázdný prefix, každá hrana jedno písmeno, uzel nese <strong>příznak konce slova</strong>. Výpis slov podle prefixu: dojdi na uzel prefixu a projdi jeho podstrom (DFS).</li>
-              </ul>
-            </div>
-          </div>
-          <div class="callout">
-            <span class="callout-title"><span class="tag">Program.cs</span>Co je hotové a co doprogramovat</span>
-            Ve cvičném <code>Program.cs</code> jsou implementované <code>Vloz</code> a <strong>inorder průchod</strong>. <code>Hledej</code> (zatím vrací <code>null</code>), <code>PruchodDoSirky</code> a <code>Zrus</code> jsou <strong>prázdné kostry k doprogramování</strong> – viz Obr. 4 (BFS přes <code>Queue</code>) a Obr. 5 (3 případy mazání).
-          </div>
         </section>
 
         <!-- 4. AVL & RED-BLACK -->
@@ -1429,9 +1248,10 @@
             <div class="sec-kicker">Rotace · výška O(log n)</div>
             <h2>Samovyvažující stromy: AVL a Red-Black</h2>
           </div>
-          <p>
-            Zabraňují degeneraci BST na spojový seznam – průběžně provádějí <strong>rotace</strong>, aby výška zůstala vždy <strong>O(log n)</strong>.
-          </p>
+          <ul>
+            <li><strong>Cíl:</strong> zabránit degeneraci BST – výška vždy <span class="badge b-blue">O(log n)</span>.</li>
+            <li><strong>Rotace:</strong> lokální přepojení uzlů v O(1); zachovává pořadí inorder (pravidlo BST).</li>
+          </ul>
 
           <!-- DIAGRAM 6 -->
           <figure class="fig">
@@ -1448,7 +1268,7 @@
                 <circle class="n-info" cx="130" cy="164" r="20"/><text class="nv" x="130" y="169">10</text>
                 <circle class="n-info" cx="270" cy="164" r="20"/><text class="nv" x="270" y="169">30</text>
                 <circle class="n-info" cx="90" cy="224" r="20"/><text class="nv" x="90" y="229">5</text>
-                <text class="sm mono b t-good" x="228" y="100">bf = 2 − 1 = +1 ✓</text>
+                <text class="sm mono b t-good" x="228" y="100">bf = 1 − 0 = +1 ✓</text>
                 <text class="sm mono b t-good end" x="102" y="160">bf = +1 ✓</text>
                 <text class="sm mono b t-good" x="298" y="168">bf = 0 ✓</text>
                 <text class="sm mono b t-good" x="118" y="244">bf = 0 ✓</text>
@@ -1484,7 +1304,7 @@
                 <!-- RED-BLACK -->
                 <g transform="translate(450,0)">
                   <text class="ttl t-bad" x="24" y="32">Red-Black strom — mírnější vyvážení</text>
-                  <text class="sub" x="24" y="52">Barvy uzlů hlídají, aby nejdelší cesta ≤ 2× nejkratší</text>
+                  <text class="sub" x="24" y="52">Cesty ke koncovým NIL: nejdelší ≤ 2× nejkratší</text>
 
                   <line class="e" x1="200" y1="104" x2="120" y2="164"/>
                   <line class="e" x1="200" y1="104" x2="280" y2="164"/>
@@ -1515,10 +1335,9 @@
               </svg>
             </div>
             <div class="scroll-hint">← posuň diagram do stran →</div>
-            <figcaption><b>Obr. 6</b><span>AVL (přísný rozdíl výšek max 1) vs. Red-Black (pravidla barev → nejdelší cesta je max 2× delší než nejkratší). Na každé cestě z kořene leží 2 černé datové uzly včetně kořene, s černým NIL listem 3.</span></figcaption>
+            <figcaption><b>Obr. 6</b><span>AVL: |h(L) − h(P)| ≤ 1 v každém uzlu (výška v hranách). Red-Black: nejdelší cesta z uzlu ke koncovým NIL ≤ 2× nejkratší. Každá cesta z kořene má 2 černé datové uzly (s NIL 3).</span></figcaption>
           </figure>
 
-          <p>Rozdíly v tabulce jsou <strong>typický praktický kompromis</strong>, ne absolutní pravidlo – skutečná rychlost závisí na implementaci a poměru čtení/zápisů. Obě struktury garantují O(log n).</p>
           <div class="table-wrap">
             <table>
               <thead>
@@ -1529,10 +1348,10 @@
                 </tr>
               </thead>
               <tbody>
-                <tr><td><strong>Vyvážení</strong></td><td>Přísné (<code>|hL − hP| ≤ 1</code>)</td><td>Mírnější (nejdelší cesta ≤ 2× nejkratší)</td></tr>
+                <tr><td><strong>Vyvážení</strong></td><td>Přísné (<code>|hL − hP| ≤ 1</code>)</td><td>Mírnější (cesty ke koncovým NIL: nejdelší ≤ 2× nejkratší)</td></tr>
                 <tr><td><strong>Vyhledávání</strong></td><td>Typicky o něco rychlejší (menší výška)</td><td>Typicky mírně pomalejší (strom může být vyšší)</td></tr>
                 <tr><td><strong>Vkládání &amp; Mazání</strong></td><td>V praxi častější přebalancování (mazání až O(log n) rotací)</td><td>V praxi méně rotací (vložení ≤ 2, mazání ≤ 3), zbytek vyřeší přebarvení</td></tr>
-                <tr><td><strong>Složitost operací</strong></td><td><span class="badge b-blue">O(log n)</span> garantovaně</td><td><span class="badge b-blue">O(log n)</span> garantovaně</td></tr>
+                <tr><td><strong>Vyhledání, vložení, mazání</strong></td><td><span class="badge b-blue">O(log n)</span> garantovaně</td><td><span class="badge b-blue">O(log n)</span> garantovaně</td></tr>
                 <tr><td><strong>Použití v praxi</strong></td><td>Typicky tam, kde převažuje čtení</td><td>Standardní knihovny – v C# <code>SortedSet&lt;T&gt;</code>, <code>SortedDictionary&lt;K,V&gt;</code></td></tr>
               </tbody>
             </table>
@@ -1544,41 +1363,40 @@
           <div class="sec-head">
             <div class="sec-num">5</div>
             <div class="sec-kicker">Klíč → index · kolize</div>
-            <h2>Rozptýlené (Hashovací) tabulky</h2>
+            <h2>Hashovací tabulky</h2>
           </div>
-          <p>
-            Ukládají dvojice <strong>klíč–hodnota</strong> v poli omezené velikosti. <strong>Hashovací funkce</strong> převede klíč přímo na index pole (např. <code>25 % 10 = 5</code>).
-            Průměrná složitost vložení, vyhledání i smazání je <span class="badge b-green">O(1)</span> – <strong>za předpokladu dobré hashovací funkce a omezeného faktoru zaplnění</strong> (load factor). Vkládání do rostoucí tabulky je <strong>amortizovaně</strong> O(1): při zvětšení a přehashování (rehash) stojí jedna operace O(n). V nejhorším případě (vše koliduje) <span class="badge b-red">O(n)</span>.
-          </p>
           <ul>
-            <li><strong>Vlastnost hashovací funkce:</strong> pro <em>stejné</em> klíče musí vždy vrátit stejný index; pro <em>různé</em> klíče může vrátit stejný index → nastává <strong>kolize</strong>.</li>
-            <li><strong>C# implementace:</strong>
-              <ul>
-                <li><code>Dictionary&lt;TKey, TValue&gt;</code> – moderní <strong>generická</strong> kolekce (<code>System.Collections.Generic</code>), mapování klíč → hodnota. Klíče jsou unikátní a <strong>také nesmí být <code>null</code></strong>; hodnoty <code>null</code> být mohou (pokud je <code>TValue</code> referenční/nullable typ).</li>
-                <li><code>HashSet&lt;T&gt;</code> – generická množina: ukládá jen <strong>hodnoty</strong> (žádné mapování klíč → hodnota) a rychle testuje, zda prvek <strong>patří do množiny</strong> (<code>Contains</code>).</li>
-                <li><code>Hashtable</code> – starší <strong>negenerická</strong> kolekce (<code>System.Collections</code>), implementuje <code>IDictionary</code>; při procházení <code>foreach</code> vrací položky typu <code>DictionaryEntry</code> (<code>Key</code>, <code>Value</code>). <strong>Klíče musí být unikátní a nesmí být <code>null</code>; hodnoty mohou být <code>null</code> i duplicitní.</strong></li>
-              </ul>
-            </li>
+            <li><strong>Princip:</strong> dvojice klíč → hodnota v poli. Hashovací funkce spočítá z klíče <strong>hash</strong>; z něj se odvodí <strong>index</strong> pro aktuální velikost tabulky <em>m</em> (např. <code>hash mod m</code>).</li>
+            <li><strong>Hashovací funkce:</strong> stejný klíč → vždy stejný hash. Různé klíče mohou dostat stejný index → <strong>kolize</strong>.</li>
+            <li><strong>Složitost:</strong> průměrně <span class="badge b-green">O(1)</span> při dobré hash funkci a omezeném zaplnění (load factor); nejhorší případ <span class="badge b-red">O(n)</span>.</li>
+            <li><strong>Zvětšení (rehash):</strong> nové <em>m</em> → indexy všech klíčů se přepočítají, O(n); vložení je proto amortizovaně O(1).</li>
+            <li><strong>Pořadí:</strong> hashovací tabulka neudržuje klíče seřazené → nalezení minima/maxima vyžaduje projít všechny klíče (<span class="badge b-amber">O(n)</span>).</li>
+          </ul>
+          <ul class="defs">
+            <li><span class="term"><code>Dictionary&lt;TKey, TValue&gt;</code></span><span>Generická, klíč → hodnota. Klíče unikátní, ne <code>null</code>; hodnoty <code>null</code> smí být.</span></li>
+            <li><span class="term"><code>HashSet&lt;T&gt;</code></span><span>Generická množina – jen hodnoty, bez duplicit; <code>Contains</code> průměrně O(1).</span></li>
+            <li><span class="term"><code>Hashtable</code></span><span>Starší negenerická (<code>System.Collections</code>), položky <code>DictionaryEntry</code>. Klíče unikátní, ne <code>null</code>; hodnoty <code>null</code> i duplicitní.</span></li>
           </ul>
 
           <!-- DIAGRAM 7 -->
           <figure class="fig">
             <div class="fig-scroll">
-              <svg viewBox="0 0 880 480" role="img" aria-label="Hashovací funkce převádí klíč na index; kolize řešené zřetězením, lineárním zkoušením se shlukováním a double hashingem">
+              <svg viewBox="0 0 880 480" role="img" aria-label="Z hashe klíče se odvodí index pro velikost tabulky; kolize řešené zřetězením, lineárním zkoušením se shlukováním a double hashingem">
                 <!-- top strip -->
-                <text class="ttl" x="24" y="32">Hashovací funkce: klíč → index</text>
+                <text class="ttl" x="24" y="32">Klíč → hash → index pro velikost tabulky m = 10</text>
                 <rect class="n-info" x="40" y="58" width="56" height="30" rx="6"/><text class="mono b mid t-info" x="68" y="78" font-size="14">25</text>
                 <rect class="n-warn" x="40" y="96" width="56" height="30" rx="6"/><text class="mono b mid t-warn" x="68" y="116" font-size="14">35</text>
                 <text class="sm mid" x="68" y="142">klíče</text>
                 <line class="e" x1="98" y1="73" x2="146" y2="84" stroke-width="1.8" marker-end="url(#m-ink)"/>
                 <line class="e" x1="98" y1="111" x2="146" y2="100" stroke-width="1.8" marker-end="url(#m-ink)"/>
                 <rect class="n-paper" x="150" y="64" width="170" height="56" rx="10"/>
-                <text class="mono b mid" x="235" y="97" font-size="14">h(k) = k mod 10</text>
+                <text class="mono b mid" x="235" y="97" font-size="13">index = h(k) mod 10</text>
                 <line class="e" x1="322" y1="92" x2="378" y2="92" stroke-width="1.8" marker-end="url(#m-ink)"/>
                 <rect class="n-bad" x="382" y="75" width="56" height="34" rx="6"/><text class="mono b mid t-bad" x="410" y="97" font-size="14">[5]</text>
                 <text class="sm mid" x="410" y="126">index</text>
-                <text class="lbl mono" x="466" y="86">25 % 10 = 5   a   35 % 10 = 5</text>
+                <text class="lbl mono" x="466" y="86">h(25) mod 10 = 5   a   h(35) mod 10 = 5</text>
                 <text class="lbl b t-bad" x="466" y="108">→ KOLIZE: různé klíče, stejný index</text>
+                <text class="sm" x="466" y="128">zde h(k) = k; při jiném m vyjde jiný index</text>
 
                 <line class="e-dash" x1="24" y1="148" x2="856" y2="148"/>
 
@@ -1620,8 +1438,8 @@
                   <path class="e-bad" d="M246 102 H254 V200 H246" stroke-width="1.8"/>
                   <text class="sm b t-bad mid" x="250" y="220">shluk</text>
                   <text class="lbl b t-bad mid" x="140" y="256">Shlukování (clustering)</text>
-                  <text class="sm mid" x="140" y="276">shluky vznikají i pod 75 % zaplnění,</text>
-                  <text class="sm mid" x="140" y="294">nad ~75 % výkon prudce klesá</text>
+                  <text class="sm mid" x="140" y="276">s rostoucím zaplněním</text>
+                  <text class="sm mid" x="140" y="294">přibývá sond</text>
                 </g>
 
                 <!-- PANEL 3: double hashing -->
@@ -1647,7 +1465,7 @@
               </svg>
             </div>
             <div class="scroll-hint">← posuň diagram do stran →</div>
-            <figcaption><b>Obr. 7</b><span>Hashovací funkce a tři hlavní způsoby řešení kolizí. Klíče 25, 35, 45 mají všechny h(k) = 5. U double hashingu musí být krok h₂(k) nenulový a nesoudělný s velikostí tabulky (zde 3 a 7 vůči 10), jinak by zkoušení neprošlo všechny sloty; různé klíče přesto mohou občas sdílet stejný krok.</span></figcaption>
+            <figcaption><b>Obr. 7</b><span>Klíče 25, 35, 45 dostanou stejný index 5. Double hashing: krok h₂(k) musí být nenulový a nesoudělný s velikostí tabulky, jinak zkoušení neprojde všechny sloty.</span></figcaption>
           </figure>
         </section>
 
@@ -1658,7 +1476,6 @@
             <div class="sec-kicker">Big-O na jednom místě</div>
             <h2>Velká srovnávací tabulka časových složitostí</h2>
           </div>
-          <p>Přehled všech lineárních i nelineárních struktur z látky na jednom místě:</p>
           <div class="legend-row">
             <span><span class="badge b-green">O(1)</span> konstantní</span>
             <span><span class="badge b-blue">O(log n)</span> logaritmická</span>
@@ -1666,7 +1483,7 @@
             <span><span class="badge b-red">O(n)</span> nejhorší případ</span>
             <span>* amortizovaně</span>
           </div>
-          <p class="table-note">Sloupec <strong>Pořadí</strong> rozlišuje <em>pořadí odebírání</em> (LIFO, FIFO, min priorita) od <em>seřazení podle hodnoty</em> (inorder průchod BST). <em>h</em> = výška stromu. Složitosti hashovací tabulky jsou průměrné (dobrá hash fce, omezené zaplnění).</p>
+          <p class="table-note"><strong>Pořadí</strong> = pořadí odebírání (LIFO, FIFO, priorita) vs. seřazení podle klíče. <em>h</em> = výška stromu. Hash = průměrné hodnoty. Pomlčka u <code>T[]</code> = změnit délku samotného pole nejde (nové pole + kopie O(n)).</p>
 
           <div class="table-wrap bigo">
             <table>
@@ -1689,9 +1506,9 @@
                   <td>Souvislé pole</td>
                   <td>Index <span class="badge b-green">O(1)</span></td>
                   <td><span class="badge b-amber">O(n)</span><br/><small>seřaz.: <span class="badge b-blue">O(log n)</span></small></td>
-                  <td>— (pevná vel.)</td>
-                  <td>—</td>
-                  <td>Ne (ručně)</td>
+                  <td>— <small>(pevná délka)</small></td>
+                  <td>— <small>(pevná délka)</small></td>
+                  <td>Ne</td>
                 </tr>
                 <tr>
                   <td>Dynamický seznam</td>
@@ -1707,10 +1524,10 @@
                   <td>Spojový seznam</td>
                   <td><code>LinkedList&lt;T&gt;</code></td>
                   <td>Uzly + reference</td>
-                  <td>Index <span class="badge b-amber">O(n)</span></td>
-                  <td><span class="badge b-amber">O(n)</span> vždy</td>
-                  <td>Zač./uzel <span class="badge b-green">O(1)</span></td>
-                  <td>Zač./uzel <span class="badge b-green">O(1)</span></td>
+                  <td>Dojití k i-tému uzlu <span class="badge b-amber">O(n)</span></td>
+                  <td><span class="badge b-amber">O(n)</span> v nejhorším případě</td>
+                  <td>Začátek / konec / uzel <span class="badge b-green">O(1)</span></td>
+                  <td>Začátek / konec / uzel <span class="badge b-green">O(1)</span></td>
                   <td>Ne</td>
                 </tr>
                 <tr>
@@ -1736,22 +1553,22 @@
                 <tr>
                   <td>Prioritní fronta</td>
                   <td><code>PriorityQueue&lt;TElement, TPriority&gt;</code></td>
-                  <td>Min-halda (Heap)</td>
+                  <td>Halda (.NET: min-heap)</td>
                   <td>Peek (min) <span class="badge b-green">O(1)</span></td>
                   <td><span class="badge b-amber">O(n)</span></td>
                   <td><span class="badge b-blue">O(log n)*</span></td>
                   <td>Dequeue (min) <span class="badge b-blue">O(log n)</span></td>
-                  <td>Odebírání: <strong>min priorita</strong> dle compareru<br/><small>(výčet není seřazený)</small></td>
+                  <td>Odebírání: <strong>priorita</strong> dle komparátoru<br/><small>(výčet není seřazený)</small></td>
                 </tr>
                 <tr>
-                  <td>BST (nevyvážený)</td>
+                  <td>BST bez samovyvažování</td>
                   <td>vlastní třída</td>
                   <td>Binární strom</td>
-                  <td>Klíč <span class="badge b-blue">O(h)</span><br/><small><span class="badge b-blue">O(log n)</span> / <span class="badge b-red">O(n)</span></small></td>
-                  <td><span class="badge b-blue">O(h)</span><br/><small><span class="badge b-blue">O(log n)</span> / <span class="badge b-red">O(n)</span></small></td>
-                  <td><span class="badge b-blue">O(h)</span><br/><small><span class="badge b-blue">O(log n)</span> / <span class="badge b-red">O(n)</span></small></td>
-                  <td><span class="badge b-blue">O(h)</span><br/><small><span class="badge b-blue">O(log n)</span> / <span class="badge b-red">O(n)</span></small></td>
-                  <td><strong>Seřazeno podle hodnoty</strong> (inorder Θ(n))</td>
+                  <td>Klíč <span class="badge b-blue">O(h)</span><br/><small><span class="badge b-blue">O(log n)</span> log. výška<br/><span class="badge b-red">O(n)</span> nejhorší případ</small></td>
+                  <td><span class="badge b-blue">O(h)</span><br/><small><span class="badge b-blue">O(log n)</span> log. výška<br/><span class="badge b-red">O(n)</span> nejhorší případ</small></td>
+                  <td><span class="badge b-blue">O(h)</span><br/><small><span class="badge b-blue">O(log n)</span> log. výška<br/><span class="badge b-red">O(n)</span> nejhorší případ</small></td>
+                  <td><span class="badge b-blue">O(h)</span><br/><small><span class="badge b-blue">O(log n)</span> log. výška<br/><span class="badge b-red">O(n)</span> nejhorší případ</small></td>
+                  <td><strong>Seřazeno podle klíče</strong> (inorder Θ(n))</td>
                 </tr>
                 <tr>
                   <td>Vyvážený BST</td>
@@ -1761,7 +1578,7 @@
                   <td><span class="badge b-blue">O(log n)</span></td>
                   <td><span class="badge b-blue">O(log n)</span></td>
                   <td><span class="badge b-blue">O(log n)</span></td>
-                  <td><strong>Seřazeno podle hodnoty</strong> (průchod Θ(n))</td>
+                  <td><strong>Seřazeno podle klíče</strong> (inorder Θ(n))</td>
                 </tr>
                 <tr>
                   <td>Hashovací tabulka</td>
@@ -1778,80 +1595,15 @@
           </div>
         </section>
 
-        <!-- 7. CHYTÁKY -->
-        <section id="chytaky">
-          <div class="sec-head">
-            <div class="sec-num">7</div>
-            <div class="sec-kicker">Pozor u zkoušky</div>
-            <h2>Nejčastější chytáky a porovnání do otevřených otázek</h2>
-          </div>
-
-          <div class="gotchas">
-            <div class="callout danger">
-              <span class="callout-title"><span class="tag">Chyták 1</span>Můžu použít binární vyhledávání na lineární spojový seznam?</span>
-              <span class="verdict">Technicky ano, ale ztratí se výhoda O(log n).</span> Binární vyhledávání jde napsat i nad seřazeným spojovým seznamem a provede jen <strong>O(log n) porovnání</strong>. <code>LinkedList&lt;T&gt;</code> ale <strong>nemá indexer</strong> – na střed každého zbývajícího intervalu se musí doskákat po referencích: <code>n/2 + n/4 + n/8 + … = O(n)</code> skoků. Celkem tedy <strong>O(n)</strong>, stejně jako obyčejné lineární hledání (O(n) v nejhorším případě). Pro skutečné O(log n) potřebuješ přímý přístup O(1): seřazené pole / <code>List&lt;T&gt;</code> (<code>BinarySearch</code>) nebo vyvážený BST. <a href="#linearni">→ Obr. 1</a>
-            </div>
-
-            <div class="callout warn">
-              <span class="callout-title"><span class="tag">Chyták 2</span>Seřazené pole vs. Vyvážený BST vs. Hashovací tabulka</span>
-              <ul>
-                <li><strong>Chci nejrychlejší hledání/vkládání a nezáleží mi na pořadí:</strong> <code>Dictionary</code> / <code>HashSet</code> (průměrně <strong>O(1)</strong>).</li>
-                <li><strong>Chci seřazený výpis, min/max, intervalové dotazy A data se mění:</strong> <code>SortedSet&lt;T&gt;</code> (Red-Black strom; <code>Min</code>, <code>Max</code>, <code>GetViewBetween</code>) nebo <code>SortedDictionary&lt;K,V&gt;</code>. Vyhledání/vložení/smazání <strong>podle klíče O(log n)</strong>, celý seřazený průchod <strong>Θ(n)</strong>. <code>SortedDictionary</code> nemá přímé Min/Max ani intervalový pohled – na to je <code>SortedSet</code>.</li>
-                <li><strong>Data se načtou jednou, seřadí a pak jen hledám:</strong> Seřazené pole + binární vyhledávání (<strong>O(log n)</strong>, ale vkládání by bylo <strong>O(n)</strong> kvůli posouvání prvků!).</li>
-              </ul>
-            </div>
-
-            <div class="callout">
-              <span class="callout-title"><span class="tag">Chyták 3</span>Proč hashovací tabulka neumí rychle najít minimum/maximum?</span>
-              Hashovací funkce rozptýlí prvky po poli bez ohledu na jejich velikost. Najít min/max znamená projít celou tabulku → <strong>O(n)</strong>. Ve vyváženém BST stačí jít stále doleva/doprava → <strong>O(h) = O(log n)</strong>. V haldě (<code>PriorityQueue</code>) je prvek s <strong>nejmenší prioritou podle compareru</strong> přímo v kořeni → <code>Peek</code> <strong>O(1)</strong> (jedna halda dá rychle buď min, nebo max – ne obojí).
-            </div>
-
-            <div class="callout success">
-              <span class="callout-title"><span class="tag">Chyták 4</span>Kdy je spojový seznam (LinkedList) lepší než pole (List)?</span>
-              Když velmi často <strong>vkládáš nebo mažeš na začátku</strong> nebo <strong>uprostřed na známém uzlu</strong> (O(1) vs. O(n) u pole) a nepotřebuješ přistupovat podle indexu ani binárně vyhledávat.
-            </div>
-          </div>
-        </section>
-
-        <!-- 8. VÝBĚR VHODNÉ STRUKTURY -->
-        <section id="ulohy">
-          <div class="sec-head">
-            <div class="sec-num">8</div>
-            <div class="sec-kicker">Vyřešené příklady ze zadání</div>
-            <h2>Výběr vhodné datové struktury</h2>
-          </div>
-          <div class="table-wrap tasks">
-            <table>
-              <thead>
-                <tr>
-                  <th>Zadání úlohy</th>
-                  <th>Doporučená C# struktura</th>
-                  <th>Zdůvodnění</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td data-label="Zadání">Spočítej frekvenci slov v textu</td><td data-label="Struktura"><code>Dictionary&lt;string, int&gt;</code></td><td data-label="Proč">Klíč = slovo, hodnota = počet. Nejrychlejší aktualizace – průměrně O(1).</td></tr>
-                <tr><td data-label="Zadání">Spočítej frekvenci znaků abecedně</td><td data-label="Struktura"><code>SortedDictionary&lt;char, int&gt;</code></td><td data-label="Proč">Dvojice znak → počet + automatické řazení (Red-Black, O(log n)). Výchozí pořadí <code>char</code> je podle Unicode kódu – pro české abecední řazení (č, ř, ch…) předej vlastní porovnávač s <code>CultureInfo("cs-CZ")</code>.</td></tr>
-                <tr><td data-label="Zadání">Ulož unikátní slova</td><td data-label="Struktura"><code>HashSet&lt;string&gt;</code></td><td data-label="Proč">Zaručuje unikátnost, test existence a vložení průměrně v O(1).</td></tr>
-                <tr><td data-label="Zadání">Ulož unikátní slova abecedně</td><td data-label="Struktura"><code>SortedSet&lt;string&gt;</code></td><td data-label="Proč">Unikátnost + automatické seřazení (Red-Black, O(log n)). Česky: <code>new SortedSet&lt;string&gt;(StringComparer.Create(new CultureInfo("cs-CZ"), false))</code>.</td></tr>
-                <tr><td data-label="Zadání">Studenti a jejich známky</td><td data-label="Struktura"><code>Dictionary&lt;string, List&lt;int&gt;&gt;</code></td><td data-label="Proč">Rychlé nalezení studenta (průměrně O(1)), hodnota je seznam jeho známek. Jména se mohou opakovat → jako klíč použij <strong>unikátní ID</strong> (login, číslo studenta).</td></tr>
-                <tr><td data-label="Zadání">Generování sportky seřazeně</td><td data-label="Struktura"><code>SortedSet&lt;int&gt;</code></td><td data-label="Proč">Čísla se nesmí opakovat a chceme je rovnou vzestupně seřazená.</td></tr>
-                <tr><td data-label="Zadání">Slovník ČJ → AJ</td><td data-label="Struktura"><code>Dictionary&lt;string, string&gt;</code></td><td data-label="Proč">Překlad podle klíče průměrně v O(1); pro abecední výpis <code>SortedDictionary</code> (česky s porovnávačem <code>cs-CZ</code>).</td></tr>
-                <tr><td data-label="Zadání">Žebříček hráčů podle skóre</td><td data-label="Struktura"><code>SortedDictionary&lt;int, List&lt;string&gt;&gt;</code></td><td data-label="Proč">Řadí podle skóre (seznam řeší shodu skóre). Výchozí řazení je <strong>vzestupné</strong> – aby byl nejlepší první, předej sestupný porovnávač <code>Comparer&lt;int&gt;.Create((a, b) =&gt; b.CompareTo(a))</code>. Jednorázově stačí <code>List</code> + <code>Sort</code>.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- 9. INTERAKTIVNÍ TEST -->
+        <!-- 7. INTERAKTIVNÍ TEST -->
         <section id="test">
           <div class="sec-head">
-            <div class="sec-num">9</div>
+            <div class="sec-num">7</div>
             <div class="sec-kicker">Ověř si znalosti</div>
-            <h2>Cvičný test (výběrové i otevřené otázky)</h2>
+            <h2>Cvičný test</h2>
           </div>
 
-          <h3>Část A: Výběrové otázky (klikni na odpověď)</h3>
+          <h3>A · Výběrové otázky</h3>
           <div class="score-bar">
             <span id="scoreText" aria-live="polite">Zodpovězeno: 0 / 10 · Správně: 0</span>
             <div class="meter" aria-hidden="true"><i class="ok" id="meterOk" style="width:0"></i><i class="bad" id="meterBad" style="width:0"></i></div>
@@ -1859,77 +1611,64 @@
           </div>
           <div id="quizContainer"></div>
 
-          <h3>Část B: Otevřené otázky (zkus si odpovědět a pak rozklikni)</h3>
+          <h3>B · Otevřené otázky</h3>
 
           <details class="open-q">
-            <summary>1. Můžu použít binární vyhledávání na seřazený lineární spojový seznam? Zdůvodni a uveď složitost.</summary>
+            <summary>1. Lze použít binární vyhledávání na seřazený spojový seznam? Zdůvodni a uveď složitost.</summary>
             <div class="open-ans">
-              <strong>Technicky ano, ale nemá to smysl.</strong> Binární vyhledávání lze nad seřazeným spojovým seznamem implementovat a potřebuje jen <strong>O(log n) porovnání</strong>. <code>LinkedList&lt;T&gt;</code> však nemá indexer (je obousměrný, ale bez přímého přístupu) – na střed každého zbývajícího intervalu se musí dojít po referencích: <code>n/2 + n/4 + n/8 + … = O(n)</code> skoků. Celková složitost tak degraduje na <strong>O(n)</strong> – stejně jako lineární hledání, které je v nejhorším případě také O(n). Výhoda O(log n) se ztratí; pro ni je potřeba seřazené pole / <code>List&lt;T&gt;</code> (přímý přístup O(1)), případně vyvážený BST.
+              <strong>Technicky ano, ale bez přínosu.</strong> Porovnání je jen O(log n), ale <code>LinkedList&lt;T&gt;</code> nemá indexer – na střed každého intervalu se dojde po referencích: <code>n/2 + n/4 + … ≈ n</code> → celkem <strong>O(n)</strong>, stejně jako lineární hledání.<br/>
+              Hledání v <strong>O(log n)</strong>: binární hledání v seřazeném poli / <code>List&lt;T&gt;</code> (přímý přístup O(1)), nebo jiná struktura – <strong>vyvážený BST</strong> (sestup od kořene, výška O(log n)).
             </div>
           </details>
 
           <details class="open-q">
-            <summary>2. Co se stane, když do obyčejného BST postupně vložíš čísla 10, 20, 30, 40, 50? Jak tomu předejít?</summary>
+            <summary>2. Jak ovlivní seřazený vstup výšku a složitost BST bez samovyvažování?</summary>
             <div class="open-ans">
-              Strom <strong>zdegeneruje na lineární spojový seznam</strong> (všechny prvky jdou doprava). Výška stromu bude <strong>n − 1 = 4</strong> hrany (počítáno v uzlech 5) a složitost vyhledávání, vkládání i mazání se zhorší z O(log n) na <strong>O(n)</strong>. Předejdeme tomu použitím samovyvažujícího stromu (<strong>AVL</strong> nebo <strong>Red-Black</strong>).
+              Každý nový klíč je větší (resp. menší) než všechny předchozí → jde vždy na stejnou stranu a strom <strong>degeneruje na řetěz</strong>. Výška je <strong>n − 1</strong> hran místo ⌊log₂ n⌋, takže hledání, vložení i mazání <strong>O(h) = O(n)</strong> místo O(log n). Řešení: samovyvažující strom (<strong>AVL</strong>, <strong>Red-Black</strong>).
             </div>
           </details>
 
           <details class="open-q">
-            <summary>3. Popiš 3 případy, které mohou nastat při mazání uzlu v BST.</summary>
+            <summary>3. Popiš 3 případy mazání uzlu v BST.</summary>
             <div class="open-ans">
-              (1) <strong>Uzel je list (0 potomků):</strong> jednoduše se odpojí od rodiče.<br/>
-              (2) <strong>Uzel má 1 potomka:</strong> rodič mazaného uzlu se napojí přímo na tohoto jediného potomka.<br/>
-              (3) <strong>Uzel má 2 potomky:</strong> nahradíme jeho klíč <em>nejmenším prvkem z pravého podstromu</em> (inorder následník) nebo <em>největším z levého podstromu</em> (inorder předchůdce) a ten náhradní uzel pak smažeme (má nejvýše 1 potomka → případ 1 nebo 2).<br/>
-              <em>Pozor:</em> pokud se maže <strong>kořen</strong>, je nutné aktualizovat i referenci na kořen stromu (např. <code>koren = ...</code>).
+              (1) <strong>List (0 potomků):</strong> odpojí se od rodiče.<br/>
+              (2) <strong>1 potomek:</strong> rodič se napojí přímo na tohoto potomka.<br/>
+              (3) <strong>2 potomci:</strong> klíč se nahradí inorder následníkem (min pravého podstromu) nebo předchůdcem (max levého); ten se pak smaže – má nejvýše 1 potomka → případ 1 nebo 2.<br/>
+              Při mazání kořene se mění kořen stromu.
             </div>
           </details>
 
           <details class="open-q">
-            <summary>4. Porovnej Dictionary&lt;K,V&gt; a SortedDictionary&lt;K,V&gt; (interní struktura, složitosti, kdy kterou použít).</summary>
+            <summary>4. Porovnej Dictionary&lt;K,V&gt; a SortedDictionary&lt;K,V&gt; (interní struktura, složitosti, použití).</summary>
             <div class="open-ans">
-              <code>Dictionary</code> používá <strong>hashovací tabulku</strong> – operace v průměru <strong>O(1)</strong>, ale <strong>neudržuje pořadí</strong>. Použijeme ho, když chceme maximální rychlost.<br/>
-              <code>SortedDictionary</code> používá <strong>Red-Black strom</strong> – vyhledání, vložení i smazání <strong>podle klíče</strong> garantovaně <strong>O(log n)</strong> a <strong>klíče jsou stále seřazené</strong>; seřazený průchod všemi prvky je <strong>Θ(n)</strong>. Použijeme ho pro abecední výpis podle klíče. Pozor: <code>SortedDictionary</code> nenabízí přímé Min/Max ani intervalový pohled – ty má <code>SortedSet&lt;T&gt;</code> (<code>Min</code>, <code>Max</code>, <code>GetViewBetween</code>).
+              <code>Dictionary</code>: <strong>hashovací tabulka</strong> – operace průměrně <strong>O(1)</strong>, klíče nejsou seřazené. Pro nejrychlejší přístup podle klíče.<br/>
+              <code>SortedDictionary</code>: <strong>Red-Black strom</strong> – vyhledání, vložení, mazání podle klíče garantovaně <strong>O(log n)</strong>, klíče stále seřazené (průchod Θ(n)). Pro výpis podle klíče.
             </div>
           </details>
 
           <details class="open-q">
             <summary>5. Co je kolize v hashovací tabulce a jaké jsou 3 způsoby jejího řešení?</summary>
             <div class="open-ans">
-              <strong>Kolize</strong> nastane, když hashovací funkce pro dva různé klíče vrátí stejný index.<br/>
-              Řešení: (1) <strong>Zřetězení</strong> (lineární spojový seznam na indexu), (2) <strong>Lineární zkoušení</strong> (první další volné místo – trpí shlukováním; shluky vznikají i pod 75 % zaplnění a nad ~75 % výkon prudce klesá), (3) <strong>Double hashing</strong> (druhá hashovací funkce určuje krok posunu – <strong>omezuje</strong> shlukování; krok musí být nenulový a nesoudělný s velikostí tabulky, různé klíče ho ale mohou občas sdílet).<br/>
-              Průměrné O(1) platí jen při dobré hashovací funkci a omezeném zaplnění; vložení do rostoucí tabulky je amortizovaně O(1) (rehash O(n)).
+              <strong>Kolize:</strong> dva různé klíče dostanou stejný <strong>index</strong> – ten se odvozuje z hashe podle aktuální velikosti tabulky, takže kolidovat mohou i klíče s různým hashem.<br/>
+              (1) <strong>Zřetězení:</strong> na indexu je spojový seznam.<br/>
+              (2) <strong>Lineární zkoušení:</strong> další volný slot (+1, +2 …); vznikají shluky, s rostoucím zaplněním přibývá sond.<br/>
+              (3) <strong>Double hashing:</strong> krok určí druhá hash funkce (nenulový, nesoudělný s velikostí tabulky) → omezuje shlukování.
             </div>
           </details>
 
           <details class="open-q">
-            <summary>6. Porovnej List&lt;T&gt; (pole) a LinkedList&lt;T&gt; (spojový seznam) z hlediska přístupu, vkládání a paměti.</summary>
+            <summary>6. Porovnej List&lt;T&gt; a LinkedList&lt;T&gt; z hlediska přístupu, vkládání a paměti.</summary>
             <div class="open-ans">
               <strong>Přístup na index:</strong> <code>List</code> O(1) vs. <code>LinkedList</code> O(n).<br/>
-              <strong>Vložení/mazání na začátku:</strong> <code>List</code> O(n) (posun prvků) vs. <code>LinkedList</code> O(1) (přehození referencí).<br/>
-              <strong>Paměť:</strong> <code>List</code> leží souvisle v paměti (rychlá cache), <code>LinkedList</code> potřebuje paměť navíc pro reference <code>prev</code>/<code>next</code>.
-            </div>
-          </details>
-
-          <details class="open-q">
-            <summary>7. Vyhodnoť pomocí zásobníku postfixový výraz: 5 1 2 + 4 * + 3 +</summary>
-            <div class="open-ans">
-              <code>5, 1, 2</code> → zásobník <code>[5, 1, 2]</code><br/>
-              <code>+</code> → 1 + 2 = 3 → <code>[5, 3]</code><br/>
-              <code>4</code> → <code>[5, 3, 4]</code><br/>
-              <code>*</code> → 3 * 4 = 12 → <code>[5, 12]</code><br/>
-              <code>+</code> → 5 + 12 = 17 → <code>[17]</code><br/>
-              <code>3</code> → <code>[17, 3]</code><br/>
-              <code>+</code> → 17 + 3 = <strong>20</strong>.<br/>
-              <em>Pořadí operandů:</em> první <code>Pop()</code> vrátí <strong>pravý</strong> operand <code>b</code>, druhý <code>Pop()</code> <strong>levý</strong> <code>a</code> → spočítej <code>a op b</code> (u <code>-</code> a <code>/</code> zásadní: <code>8 2 /</code> = 4, ne 0,25).<br/>
-              <em>Ošetření chyb:</em> málo operandů v zásobníku, na konci nezůstane právě 1 prvek, neznámý token, dělení nulou; pro desetinná čísla použij <code>double</code> a parsování s <code>CultureInfo</code>.
+              <strong>Vložení / mazání na začátku:</strong> <code>List</code> O(n) (posun prvků) vs. <code>LinkedList</code> O(1) (přehození referencí).<br/>
+              <strong>Paměť:</strong> <code>List</code> souvisle (dobrá cache) vs. <code>LinkedList</code> paměť navíc na reference <code>prev</code>/<code>next</code>.
             </div>
           </details>
         </section>
 
         <footer>
-          <span>Připraveno ze studijních materiálů (Zásobník a fronta · Stromy &amp; BST · AVL/Red-Black · Hashovací tabulky).</span>
-          <span>Pro tisk do PDF stačí stisknout <code>Ctrl + P</code>.</span>
+          <span>Datové struktury · výpisky k testu</span>
+          <span>Tisk do PDF: <code>Ctrl + P</code></span>
         </footer>
       </div>
     </main>
@@ -1956,10 +1695,10 @@
         exp: "Standardní knihovny (.NET SortedSet/SortedDictionary) používají Red-Black strom – v praxi typicky potřebuje méně rotací při úpravách než AVL, za cenu o něco vyššího stromu."
       },
       {
-        q: "4. Kterou strukturu použiješ pro nejkratší cestu koněm na šachovnici (BFS)?",
-        opts: ["Stack<T> (zásobník)", "Queue<T> (fronta)", "HashSet<T>", "Nevyvážený BST"],
+        q: "4. Která datová struktura umožňuje BFS zpracovávat vrcholy po vrstvách?",
+        opts: ["Stack<T> (zásobník)", "Queue<T> (fronta)", "HashSet<T>", "BST bez samovyvažování"],
         ans: 1,
-        exp: "Prohledávání do šířky (BFS) používá frontu (FIFO) – prohledává po vrstvách, takže najde nejkratší cestu."
+        exp: "BFS používá frontu (FIFO): vrcholy se zpracují v pořadí objevení, tedy po vrstvách. V neohodnoceném grafu tak najde nejkratší cestu podle počtu hran."
       },
       {
         q: "5. Co platí pro třídu Hashtable v C#?",
@@ -1995,10 +1734,10 @@
         exp: "AVL drží přísné vyvážení → menší výška, takže čtení bývá typicky rychlejší; Red-Black v praxi obvykle méně rotuje (hlavně při mazání). Jde o typický kompromis, ne absolutní pravidlo – obě garantují O(log n)."
       },
       {
-        q: "8. Která metoda řešení kolizí s otevřenou adresací nejvíce omezuje shlukování (clustering)?",
-        opts: ["Lineární zkoušení (+1)", "Double hashing", "Binární vyhledávání", "Přihrádkové třídění"],
+        q: "8. Která metoda otevřené adresace lépe omezuje shlukování: double hashing, nebo lineární zkoušení?",
+        opts: ["Lineární zkoušení (+1)", "Double hashing", "Obě stejně", "Ani jedna – shlukování odstraní jen zřetězení"],
         ans: 1,
-        exp: "Double hashing počítá krok posunu druhou hashovací funkcí, takže různé klíče většinou skáčou různě daleko a shluky se tvoří mnohem méně (krok musí být nenulový a nesoudělný s velikostí tabulky; občas ho různé klíče sdílí)."
+        exp: "Lineární zkoušení zkouší sousední sloty, takže kolidující klíče tvoří souvislé shluky. Double hashing volí krok druhou hash funkcí – klíče se stejným indexem obvykle skáčou různě daleko a shluky vznikají méně."
       },
       {
         q: "9. Jaká je složitost nalezení nejmenšího klíče v Dictionary (hash) vs. v běžném vyváženém BST (bez uloženého minima)?",

@@ -657,7 +657,7 @@
                 <li><strong>Paměť:</strong> souvislý blok → adresa se spočítá: <code>base + i × velikost</code>.</li>
                 <li><strong>Přístup <code>a[i]</code>:</strong> <span class="badge b-green">O(1)</span></li>
                 <li><strong>Hledání:</strong> neseřazené <span class="badge b-amber">O(n)</span>; seřazené binárně <span class="badge b-blue">O(log n)</span> (max. <code>⌊log₂ n⌋ + 1</code> porovnání).</li>
-                <li><strong>Vložení / mazání na začátku či uprostřed:</strong> <span class="badge b-amber">O(n)</span> – posun prvků. V seřazeném poli: místo binárně O(log n), posun Θ(n).</li>
+                <li><strong>Vložení / mazání na začátku či uprostřed:</strong> <span class="badge b-amber">O(n)</span> – posun prvků. V seřazeném poli: místo binárně O(log n), posun v nejhorším případě Θ(n).</li>
                 <li><strong>Přidání na konec (<code>List.Add</code>):</strong> amortizovaně <span class="badge b-green">O(1)</span>; při zvětšení kapacity O(n).</li>
                 <li><strong><code>T[]</code>:</strong> pevná délka – změna délky = nové pole + kopie O(n).</li>
               </ul>
@@ -731,7 +731,7 @@
 
                 <!-- Band B -->
                 <text class="ttl" x="24" y="246">B · Spojový seznam (LinkedList&lt;T&gt;) – stejná data</text>
-                <text class="sub" x="24" y="266">obousměrný (Next i Previous, zde kreslíme jen Next) · nemá indexer → střed nelze spočítat</text>
+                <text class="sub" x="24" y="266">obousměrný (Next i Previous, zde kreslíme jen Next) · nemá indexer → ke středu se jde po uzlech</text>
                 <rect class="n-bad" x="736" y="230" width="120" height="28" rx="14"/>
                 <text class="mono b t-bad mid" x="796" y="249" font-size="13.5">O(n)</text>
                 <text class="sm mono" x="24" y="328">head</text>
@@ -798,13 +798,13 @@
                 <text class="lbl" x="42" y="472">Porovnání je sice jen O(log n), ale dojít na střed</text>
                 <text class="lbl" x="42" y="491">každého zbývajícího intervalu znamená skákat po Next:</text>
                 <text class="lbl mono" x="42" y="514" font-size="12.5">n/2 + n/4 + n/8 + … ≈ n  →  O(n) skoků</text>
-                <text class="lbl" x="452" y="472">Lineární hledání je také O(n) → binární nic neušetří.</text>
+                <text class="lbl" x="452" y="472">Lineárně: 6 porovnání a stejných 5 skoků.</text>
                 <text class="lbl b" x="452" y="491">⇒ O(log n): binární hledání v seřazeném poli / List&lt;T&gt;</text>
                 <text class="lbl b" x="452" y="514">nebo jiná struktura – vyvážený BST (sestup kořen → list)</text>
               </svg>
             </div>
             <div class="scroll-hint">← posuň diagram do stran →</div>
-            <figcaption><b>Obr. 1</b><span>Hledání 71 ve stejných datech: binární hledání potřebuje přímý přístup O(1) k prostřednímu prvku.</span></figcaption>
+            <figcaption><b>Obr. 1</b><span>V poli skočíme na oba středy přímo. Ve spojovém seznamu najde binární hledání hodnotu 71 po 2 porovnáních a 5 přechodech mezi uzly. Lineární hledání potřebuje 6 porovnání a také 5 přechodů.</span></figcaption>
           </figure>
         </section>
 
@@ -906,9 +906,9 @@
             <span class="card-tag">Halda</span>
             <h4>Prioritní fronta (<code>PriorityQueue&lt;TElement, TPriority&gt;</code>)</h4>
             <ul>
-              <li><strong>Princip:</strong> odebírá prvek s nejvyšší prioritou, ne nejstarší.</li>
-              <li><strong>Implementace:</strong> běžně min- nebo max-halda; v .NET min-heap podle komparátoru (obrácený komparátor → max).</li>
-              <li><strong>Operace:</strong> <code>Enqueue</code>, <code>Dequeue</code> <span class="badge b-blue">O(log n)</span>; <code>Peek</code> <span class="badge b-green">O(1)</span>. Jedna halda dá v O(1) jen min, nebo jen max.</li>
+              <li><strong>Princip:</strong> o odebrání rozhoduje priorita. V .NET má přednost nejmenší priorita podle zvoleného komparátoru.</li>
+              <li><strong>Implementace:</strong> v min-haldě má rodič prioritu menší nebo rovnou prioritě každého svého dítěte. Minimum je proto vždy v kořeni.</li>
+              <li><strong>Operace:</strong> <code>Peek</code> přečte kořen v <span class="badge b-green">O(1)</span>. Po vložení či odebrání stačí opravit jednu cestu výšky <span class="badge b-blue">O(log n)</span>. Pro <code>Dequeue</code> je to horní mez i v nejhorším případě. Pro <code>Enqueue</code> platí amortizovaně, protože zvětšení pole stojí O(n).</li>
             </ul>
           </div>
         </section>
@@ -1154,7 +1154,7 @@
             <li><strong>BFS (fronta):</strong> po úrovních od kořene.</li>
           </ul>
 
-          <h3>3 případy mazání uzlu v BST (<code>Zrus</code>)</h3>
+          <h3>3 případy mazání uzlu v BST</h3>
 
           <!-- DIAGRAM 5 -->
           <figure class="fig">
@@ -1237,7 +1237,7 @@
               </svg>
             </div>
             <div class="scroll-hint">← posuň diagram do stran →</div>
-            <figcaption><b>Obr. 5</b><span>Tři případy mazání uzlu v BST: červeně mazaný uzel, zeleně nové napojení. 3. případ zachovává uspořádání BST. Když se maže kořen, musí se aktualizovat i reference na kořen.</span></figcaption>
+            <figcaption><b>Obr. 5</b><span>Tři případy mazání uzlu v BST: červeně mazaný uzel, zeleně nové napojení. 3. případ zachovává uspořádání BST. Ve třetím příkladu lze kořenový uzel ponechat, přepsat jeho klíč z 30 na 40 a odstranit původní uzel s klíčem 40.</span></figcaption>
           </figure>
         </section>
 
@@ -1396,7 +1396,7 @@
                 <text class="sm mid" x="410" y="126">index</text>
                 <text class="lbl mono" x="466" y="86">h(25) mod 10 = 5   a   h(35) mod 10 = 5</text>
                 <text class="lbl b t-bad" x="466" y="108">→ KOLIZE: různé klíče, stejný index</text>
-                <text class="sm" x="466" y="128">zde h(k) = k; při jiném m vyjde jiný index</text>
+                <text class="sm" x="466" y="128">zde h(k) = k; při změně m se index může změnit</text>
 
                 <line class="e-dash" x1="24" y1="148" x2="856" y2="148"/>
 
@@ -1483,7 +1483,7 @@
             <span><span class="badge b-red">O(n)</span> nejhorší případ</span>
             <span>* amortizovaně</span>
           </div>
-          <p class="table-note"><strong>Pořadí</strong> = pořadí odebírání (LIFO, FIFO, priorita) vs. seřazení podle klíče. <em>h</em> = výška stromu. Hash = průměrné hodnoty. Pomlčka u <code>T[]</code> = změnit délku samotného pole nejde (nové pole + kopie O(n)).</p>
+          <p class="table-note"><strong>Pořadí</strong> udává, co určuje sled prvků při průchodu nebo odebírání. <em>h</em> = výška stromu. Hash = průměrné hodnoty. Pomlčka u <code>T[]</code> = změnit délku samotného pole nejde (nové pole + kopie O(n)).</p>
 
           <div class="table-wrap bigo">
             <table>
@@ -1508,7 +1508,7 @@
                   <td><span class="badge b-amber">O(n)</span><br/><small>seřaz.: <span class="badge b-blue">O(log n)</span></small></td>
                   <td>— <small>(pevná délka)</small></td>
                   <td>— <small>(pevná délka)</small></td>
-                  <td>Ne</td>
+                  <td>Podle indexu</td>
                 </tr>
                 <tr>
                   <td>Dynamický seznam</td>
@@ -1518,7 +1518,7 @@
                   <td><span class="badge b-amber">O(n)</span><br/><small>seřaz.: <span class="badge b-blue">O(log n)</span></small></td>
                   <td>Konec <span class="badge b-green">O(1)*</span><br/>Jinam <span class="badge b-amber">O(n)</span></td>
                   <td>Konec <span class="badge b-green">O(1)</span><br/>Jinam <span class="badge b-amber">O(n)</span></td>
-                  <td>Ne</td>
+                  <td>Podle indexu</td>
                 </tr>
                 <tr>
                   <td>Spojový seznam</td>
@@ -1528,7 +1528,7 @@
                   <td><span class="badge b-amber">O(n)</span> v nejhorším případě</td>
                   <td>Začátek / konec / uzel <span class="badge b-green">O(1)</span></td>
                   <td>Začátek / konec / uzel <span class="badge b-green">O(1)</span></td>
-                  <td>Ne</td>
+                  <td>Podle vazeb mezi uzly</td>
                 </tr>
                 <tr>
                   <td>Zásobník</td>
@@ -1616,7 +1616,7 @@
           <details class="open-q">
             <summary>1. Lze použít binární vyhledávání na seřazený spojový seznam? Zdůvodni a uveď složitost.</summary>
             <div class="open-ans">
-              <strong>Technicky ano, ale bez přínosu.</strong> Porovnání je jen O(log n), ale <code>LinkedList&lt;T&gt;</code> nemá indexer – na střed každého intervalu se dojde po referencích: <code>n/2 + n/4 + … ≈ n</code> → celkem <strong>O(n)</strong>, stejně jako lineární hledání.<br/>
+              <strong>Ano.</strong> Po každém porovnání můžeme polovinu intervalu vyřadit, takže stačí O(log n) porovnání. V seznamu ale ke středu dojdeme po odkazech od začátku aktuálního intervalu. Celkem tak v nejhorším případě provedeme <strong>Θ(n) přechodů</strong>. Na obr. 1 vidíš rozdíl: binárně 2 porovnání, lineárně 6, v obou případech 5 přechodů.<br/>
               Hledání v <strong>O(log n)</strong>: binární hledání v seřazeném poli / <code>List&lt;T&gt;</code> (přímý přístup O(1)), nebo jiná struktura – <strong>vyvážený BST</strong> (sestup od kořene, výška O(log n)).
             </div>
           </details>
@@ -1624,7 +1624,7 @@
           <details class="open-q">
             <summary>2. Jak ovlivní seřazený vstup výšku a složitost BST bez samovyvažování?</summary>
             <div class="open-ans">
-              Každý nový klíč je větší (resp. menší) než všechny předchozí → jde vždy na stejnou stranu a strom <strong>degeneruje na řetěz</strong>. Výška je <strong>n − 1</strong> hran místo ⌊log₂ n⌋, takže hledání, vložení i mazání <strong>O(h) = O(n)</strong> místo O(log n). Řešení: samovyvažující strom (<strong>AVL</strong>, <strong>Red-Black</strong>).
+              Každý nový klíč je větší (resp. menší) než všechny předchozí → jde vždy na stejnou stranu a strom <strong>degeneruje na řetěz</strong>. Výška je <strong>n − 1</strong> hran, takže hledání, vložení i mazání <strong>O(h) = O(n)</strong> místo O(log n). Řešení: samovyvažující strom (<strong>AVL</strong>, <strong>Red-Black</strong>).
             </div>
           </details>
 
@@ -1634,7 +1634,7 @@
               (1) <strong>List (0 potomků):</strong> odpojí se od rodiče.<br/>
               (2) <strong>1 potomek:</strong> rodič se napojí přímo na tohoto potomka.<br/>
               (3) <strong>2 potomci:</strong> klíč se nahradí inorder následníkem (min pravého podstromu) nebo předchůdcem (max levého); ten se pak smaže – má nejvýše 1 potomka → případ 1 nebo 2.<br/>
-              Při mazání kořene se mění kořen stromu.
+              Je-li mazaný kořen list, strom se vyprázdní. Má-li jediného potomka, ten se stane kořenem. Má-li dva potomky, můžeme ponechat kořenový uzel a přepsat jeho klíč.
             </div>
           </details>
 
@@ -1677,10 +1677,10 @@
   <script>
     const questions = [
       {
-        q: "1. Jaká je časová složitost vyhledání prvku v nevyváženém BST v nejhorším případě?",
-        opts: ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+        q: "1. Kolik uzlů může hledání jednoho klíče v BST s n různými klíči navštívit v nejhorším případě?",
+        opts: ["Jen kořen", "Nejvýše polovinu uzlů", "Všech n uzlů", "Více než n uzlů"],
         ans: 2,
-        exp: "Při vkládání seřazených prvků strom zdegeneruje na lineární spojový seznam o výšce n − 1 hran → hledání je O(h) = O(n)."
+        exp: "Při postupném vkládání seřazených klíčů do prázdného BST bez samovyvažování vznikne řetěz. Hledání klíče v jeho nejhlubším uzlu projde všech n uzlů a zabere Θ(n) času."
       },
       {
         q: "2. Který průchod BST vypíše všechny klíče vzestupně seřazené?",
